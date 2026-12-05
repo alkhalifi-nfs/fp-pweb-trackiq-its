@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrackIQ ITS · Telemetri kendaraan langsung di Sirkuit ITS</title>
+  <meta name="description" content="TrackIQ merekam kecepatan, posisi, dan waktu kendaraan di Sirkuit ITS lalu menyiarkannya ke web. Tim membedah hasilnya, penonton mengikuti tiap run secara langsung.">
+  <meta name="theme-color" content="#e3e4df">
+
+  <!-- Pratinjau saat tautan dibagikan di WhatsApp atau media sosial (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TrackIQ ITS">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="TrackIQ ITS · Telemetri kendaraan langsung di Sirkuit ITS">
+  <meta property="og:description" content="Ikuti kecepatan, posisi, dan waktu kendaraan di Sirkuit ITS secara langsung, lalu lihat hasil dan rekor tiap sesi.">
+  <meta property="og:url" content="https://alkhalifi-nfs.github.io/fp-pweb-trackiq-its/">
+  <meta property="og:image" content="https://alkhalifi-nfs.github.io/fp-pweb-trackiq-its/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo TrackIQ ITS dan jejak lintasan Sirkuit ITS">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="img/ikon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,62.5..100,400..800;1,62.5..100,400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="kepala">
+    <div class="wadah">
+      <a class="logo" href="index.html"><img src="img/logo.webp" alt="TrackIQ ITS, ke beranda" width="302" height="160"></a>
+      <button class="tombol-menu" type="button" aria-expanded="false" aria-controls="menu-utama">Menu</button>
+      <nav class="menu" id="menu-utama" aria-label="Menu utama">
+        <ul>
+          <li><a href="index.html" aria-current="page">Beranda</a></li>
+          <li><a href="live.html">Live</a></li>
+          <li><a href="sesi.html">Sesi</a></li>
+          <li><a href="rekor.html">Rekor</a></li>
+          <li><a href="cara-kerja.html">Cara kerja</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+          <li><a href="masuk.html">Masuk tim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Pembuka: judul besar, ajakan ke Live, dan hasil sesi terbaru -->
+    <section class="pembuka">
+      <div class="wadah">
+        <div>
+          <p class="label">Sirkuit ITS · Surabaya</p>
+          <h1>Setiap meter di Sirkuit ITS terbaca langsung</h1>
+          <p class="pengantar">TrackIQ merekam kecepatan, posisi, dan waktu kendaraan di lintasan lalu menyiarkannya ke web. Tim membedah hasilnya, penonton mengikuti tiap run secara langsung.</p>
+          <div class="deretan-tombol">
+            <a class="tombol tombol-merah" href="live.html">Tonton live</a>
+            <a class="tombol" href="sesi.html">Lihat hasil sesi</a>
+          </div>
+        </div>
+
+        <aside class="kartu-gelap" aria-labelledby="judul-sesi-terbaru">
+          <h2 id="judul-sesi-terbaru">Hasil sesi terbaru</h2>
+          <!-- Diisi oleh js/beranda.js dari data/sesi.json -->
+          <ul class="daftar-polos sesi-terbaru" id="sesi-terbaru">
+            <li>Memuat data sesi…</li>
+          </ul>
+          <a class="tautan-panah" href="sesi.html">Semua sesi →</a>
+        </aside>
+      </div>
+    </section>
+
+    <figure class="pita">
+      <div class="wadah">
+        <img src="img/lintasan.svg" alt="Jejak lintasan Sirkuit ITS yang digambar dari data GPS" width="695" height="142">
+        <figcaption>Jejak GPS asli sesi #09, 31 Oktober 2026, direkam 10 kali per detik.</figcaption>
+      </div>
+    </figure>
+
+    <!-- Ringkasan layanan untuk tiga kelompok pengguna -->
+    <section class="bagian" aria-labelledby="judul-layanan">
+      <div class="wadah">
+        <h2 id="judul-layanan">Satu sirkuit, tiga cara memakai TrackIQ</h2>
+        <ul class="grid daftar-polos">
+          <li class="kartu kartu-aksi">
+            <h3>Penonton</h3>
+            <p class="catatan">Tanpa akun. Cocok untuk suporter dan siapa pun di tribun.</p>
+            <ul>
+              <li>Ikuti kecepatan dan posisi kendaraan secara langsung</li>
+              <li>Lihat waktu 60 ft sampai 400 m saat terjadi</li>
+              <li>Putar ulang sesi yang dibuka tim</li>
+            </ul>
+            <a class="tombol tombol-merah" href="live.html">Tonton live</a>
+          </li>
+          <li class="kartu kartu-aksi">
+            <h3>Tim</h3>
+            <p class="catatan">Perlu akun. Untuk tim yang memasang modul atau mengunggah data RaceBox.</p>
+            <ul>
+              <li>Unggah CSV dan dapatkan analisis otomatis</li>
+              <li>Bandingkan run dengan sesi lain</li>
+              <li>Tandai lap, isi catatan, pilih data yang dibuka ke publik</li>
+            </ul>
+            <a class="tombol" href="masuk.html">Masuk tim</a>
+          </li>
+          <li class="kartu kartu-aksi">
+            <h3>Sponsor dan mitra</h3>
+            <p class="catatan">Untuk perusahaan atau komunitas yang ingin mendukung tim.</p>
+            <ul>
+              <li>Kenali TrackIQ ITS dan cara kerjanya</li>
+              <li>Lihat rekor dan hasil sesi terbaru</li>
+              <li>Hubungi tim lewat WhatsApp atau formulir</li>
+            </ul>
+            <a class="tombol" href="kontak.html">Hubungi tim</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Ringkasan cara kerja, versi lengkap ada di cara-kerja.html -->
+    <section class="bagian bagian-putih" aria-labelledby="judul-cara">
+      <div class="wadah">
+        <h2 id="judul-cara">Dari kendaraan ke layar dalam sepersepuluh detik</h2>
+        <ol class="langkah">
+          <li>
+            <b>T1</b>
+            <h3>Sensor membaca</h3>
+            <p>GPS 10 Hz mencatat posisi dan kecepatan, ditambah RPM dan kamera onboard.</p>
+          </li>
+          <li>
+            <b>T2</b>
+            <h3>Modul menyimpan</h3>
+            <p>ESP32-S3 memberi tiap sampel waktu GPS dan menyimpannya ke kartu MicroSD sebagai cadangan.</p>
+          </li>
+          <li>
+            <b>T3</b>
+            <h3>4G mengirim</h3>
+            <p>Data berangkat ke server tiap 100 ms. Kalau sinyal putus, modul menahan data lalu mengirimnya menyusul.</p>
+          </li>
+          <li>
+            <b>T4</b>
+            <h3>Web menampilkan</h3>
+            <p>Penonton melihat run berjalan. Setelah tes, rekaman lengkap MicroSD menjadi acuan hasil resmi.</p>
+          </li>
+        </ol>
+        <div class="deretan-tombol">
+          <a class="tombol" href="cara-kerja.html">Pelajari cara kerjanya</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bagian" aria-labelledby="judul-rekor">
+      <div class="wadah">
+        <h2 id="judul-rekor">Rekor lintasan</h2>
+        <p class="pengantar">Waktu terbaik yang tercatat sejauh ini dari semua sesi yang dibuka tim.</p>
+        <!-- Diisi oleh js/beranda.js dari data/sesi.json -->
+        <ul class="grid grid-empat daftar-polos" id="rekor-beranda">
+          <li class="kartu">Memuat rekor…</li>
+        </ul>
+        <div class="deretan-tombol">
+          <a class="tombol" href="rekor.html">Semua rekor dan bandingkan sesi</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bagian bagian-gelap" aria-labelledby="judul-ajakan">
+      <div class="wadah">
+        <h2 id="judul-ajakan">Ingin mendukung tim atau berkunjung ke Sirkuit ITS?</h2>
+        <p class="pengantar">Kirim pesan lewat WhatsApp, email, atau formulir di halaman kontak.</p>
+        <div class="deretan-tombol">
+          <a class="tombol tombol-merah" href="kontak.html">Hubungi tim TrackIQ</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kaki">
+    <div class="wadah">
+      <div class="kaki-isi">
+        <div>
+          <img src="img/logo.webp" alt="TrackIQ ITS" width="302" height="160">
+          <p>Divisi telemetri tim riset Wiranala ITS. Merekam dan menyiarkan data kendaraan dari Sirkuit ITS.</p>
+        </div>
+        <div>
+          <h2>Alamat</h2>
+          <p>STP Otomotif, Institut Teknologi Sepuluh Nopember<br>Sirkuit ITS, Jl. Teknik Kimia, Keputih, Surabaya</p>
+        </div>
+        <div>
+          <h2>Hubungi kami</h2>
+          <ul>
+            <li><a href="kontak.html">WhatsApp dan formulir kontak</a></li>
+            <li><a href="mailto:trackiq.stp@gmail.com">trackiq.stp@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/trackiq.its/">Instagram @trackiq.its</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="kaki-bawah">© 2026 TrackIQ ITS. Redesain website oleh Kelompok 7, mata kuliah Pemrograman Web ITS.</p>
+    </div>
+  </footer>
+
+  <script src="js/menu.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/beranda.js"></script>
+</body>
+</html>

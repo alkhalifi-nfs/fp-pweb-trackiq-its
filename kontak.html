@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontak · TrackIQ ITS</title>
+  <meta name="description" content="Hubungi tim TrackIQ ITS lewat WhatsApp, email, atau formulir untuk sponsor, kerja sama, kunjungan ke Sirkuit ITS, atau pertanyaan tentang data.">
+  <meta name="theme-color" content="#e3e4df">
+
+  <!-- Pratinjau saat tautan dibagikan di WhatsApp atau media sosial (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TrackIQ ITS">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Kontak · TrackIQ ITS">
+  <meta property="og:description" content="Hubungi tim TrackIQ ITS lewat WhatsApp, email, atau formulir untuk sponsor, kerja sama, kunjungan ke Sirkuit ITS, atau pertanyaan tentang data.">
+  <meta property="og:url" content="https://alkhalifi-nfs.github.io/fp-pweb-trackiq-its/kontak.html">
+  <meta property="og:image" content="https://alkhalifi-nfs.github.io/fp-pweb-trackiq-its/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo TrackIQ ITS dan jejak lintasan Sirkuit ITS">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="img/ikon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,62.5..100,400..800;1,62.5..100,400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="kepala">
+    <div class="wadah">
+      <a class="logo" href="index.html"><img src="img/logo.webp" alt="TrackIQ ITS, ke beranda" width="302" height="160"></a>
+      <button class="tombol-menu" type="button" aria-expanded="false" aria-controls="menu-utama">Menu</button>
+      <nav class="menu" id="menu-utama" aria-label="Menu utama">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="live.html">Live</a></li>
+          <li><a href="sesi.html">Sesi</a></li>
+          <li><a href="rekor.html">Rekor</a></li>
+          <li><a href="cara-kerja.html">Cara kerja</a></li>
+          <li><a href="kontak.html" aria-current="page">Kontak</a></li>
+          <li><a href="masuk.html">Masuk tim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="bagian">
+      <div class="wadah">
+        <p class="label">Kontak</p>
+        <h1>Hubungi tim TrackIQ</h1>
+        <p class="pengantar">Untuk sponsor, kerja sama, kunjungan ke Sirkuit ITS, atau pertanyaan tentang data. Pilih cara yang paling nyaman.</p>
+
+        <div class="dua-kolom">
+          <section class="kartu" aria-labelledby="judul-kontak">
+            <h2 class="judul-kecil" id="judul-kontak">Kontak langsung</h2>
+            <ul class="daftar-polos daftar-kontak">
+              <li>
+                <b>WhatsApp</b>
+                0881-3373-340
+                <div>
+                  <a class="tombol tombol-hijau" href="https://wa.me/628813373340?text=Halo%20TrackIQ%20ITS">Chat di WhatsApp</a>
+                </div>
+              </li>
+              <li>
+                <b>Email</b>
+                <a href="mailto:trackiq.stp@gmail.com">trackiq.stp@gmail.com</a>
+              </li>
+              <li>
+                <b>Instagram</b>
+                <a href="https://www.instagram.com/trackiq.its/">@trackiq.its</a>
+              </li>
+              <li>
+                <b>Alamat</b>
+                STP Otomotif, Institut Teknologi Sepuluh Nopember<br>
+                Sirkuit ITS, Jl. Teknik Kimia, Keputih, Surabaya
+              </li>
+            </ul>
+          </section>
+
+          <section class="kartu" aria-labelledby="judul-lokasi">
+            <h2 class="judul-kecil" id="judul-lokasi">Lokasi Sirkuit ITS</h2>
+            <!-- Peta Google Maps disematkan dengan iframe, dimuat saat digulir mendekat (loading="lazy") -->
+            <div class="peta-lokasi">
+              <iframe src="https://maps.google.com/maps?q=-7.2782898,112.8&amp;z=16&amp;output=embed" title="Peta lokasi Sirkuit ITS di Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <a class="tautan-panah" href="https://www.google.com/maps/search/?api=1&amp;query=Sirkuit%20ITS&amp;query_place_id=ChIJ3-bBBwD71y0RYE_ixpcKxY0">Buka di Google Maps →</a>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulir: tidak menyimpan data. js/kontak.js memeriksa isian,
+         lalu menyusun pesan untuk WhatsApp atau email. -->
+    <section class="bagian bagian-putih" aria-labelledby="judul-formulir">
+      <div class="wadah dua-kolom">
+        <div>
+          <h2 id="judul-formulir">Kirim pesan</h2>
+          <p class="pengantar">Isi formulir, lalu pesan disusun otomatis dan dibuka di WhatsApp atau aplikasi email, tinggal tekan kirim. Website ini tidak menyimpan data apa pun.</p>
+        </div>
+
+        <form class="formulir" id="formulir-kontak" novalidate>
+          <p class="catatan">Semua isian wajib diisi.</p>
+
+          <div class="isian">
+            <label for="nama">Nama</label>
+            <input id="nama" name="nama" type="text" autocomplete="name" required aria-describedby="error-nama">
+            <p class="pesan-error" id="error-nama"></p>
+          </div>
+
+          <div class="isian">
+            <label for="email">Email untuk balasan</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required aria-describedby="error-email">
+            <p class="pesan-error" id="error-email"></p>
+          </div>
+
+          <div class="isian">
+            <label for="keperluan">Keperluan</label>
+            <select id="keperluan" name="keperluan" required aria-describedby="error-keperluan">
+              <option value="">Pilih keperluan</option>
+              <option>Sponsor atau kerja sama</option>
+              <option>Kunjungan ke Sirkuit ITS</option>
+              <option>Pertanyaan tentang data atau sesi</option>
+              <option>Lainnya</option>
+            </select>
+            <p class="pesan-error" id="error-keperluan"></p>
+          </div>
+
+          <div class="isian">
+            <label for="pesan">Pesan</label>
+            <textarea id="pesan" name="pesan" rows="5" required aria-describedby="error-pesan"></textarea>
+            <p class="pesan-error" id="error-pesan"></p>
+          </div>
+
+          <fieldset class="isian">
+            <legend>Kirim lewat</legend>
+            <div class="pilihan">
+              <label><input type="radio" name="lewat" value="whatsapp" checked> WhatsApp</label>
+              <label><input type="radio" name="lewat" value="email"> Email</label>
+            </div>
+          </fieldset>
+
+          <button class="tombol tombol-merah" type="submit">Susun pesan</button>
+
+          <!-- Selalu ada di halaman (kosong) agar pembaca layar membacakan isinya saat diisi -->
+          <div id="status-kirim" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kaki">
+    <div class="wadah">
+      <div class="kaki-isi">
+        <div>
+          <img src="img/logo.webp" alt="TrackIQ ITS" width="302" height="160">
+          <p>Divisi telemetri tim riset Wiranala ITS. Merekam dan menyiarkan data kendaraan dari Sirkuit ITS.</p>
+        </div>
+        <div>
+          <h2>Alamat</h2>
+          <p>STP Otomotif, Institut Teknologi Sepuluh Nopember<br>Sirkuit ITS, Jl. Teknik Kimia, Keputih, Surabaya</p>
+        </div>
+        <div>
+          <h2>Hubungi kami</h2>
+          <ul>
+            <li><a href="kontak.html">WhatsApp dan formulir kontak</a></li>
+            <li><a href="mailto:trackiq.stp@gmail.com">trackiq.stp@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/trackiq.its/">Instagram @trackiq.its</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="kaki-bawah">© 2026 TrackIQ ITS. Redesain website oleh Kelompok 7, mata kuliah Pemrograman Web ITS.</p>
+    </div>
+  </footer>
+
+  <script src="js/menu.js"></script>
+  <script src="js/kontak.js"></script>
+</body>
+</html>

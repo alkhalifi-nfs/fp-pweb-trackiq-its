@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rekor lintasan · TrackIQ ITS</title>
+  <meta name="description" content="Rekor lintasan Sirkuit ITS untuk 60 ft, 100 m, 200 m, 400 m, 0–100 km/j, dan kecepatan puncak. Bandingkan dua sesi berdampingan.">
+  <meta name="theme-color" content="#e3e4df">
+
+  <!-- Pratinjau saat tautan dibagikan di WhatsApp atau media sosial (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TrackIQ ITS">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Rekor lintasan · TrackIQ ITS">
+  <meta property="og:description" content="Rekor lintasan Sirkuit ITS untuk 60 ft, 100 m, 200 m, 400 m, 0–100 km/j, dan kecepatan puncak. Bandingkan dua sesi berdampingan.">
+  <meta property="og:url" content="https://alkhalifi-nfs.github.io/fp-pweb-trackiq-its/rekor.html">
+  <meta property="og:image" content="https://alkhalifi-nfs.github.io/fp-pweb-trackiq-its/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo TrackIQ ITS dan jejak lintasan Sirkuit ITS">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="img/ikon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,62.5..100,400..800;1,62.5..100,400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="kepala">
+    <div class="wadah">
+      <a class="logo" href="index.html"><img src="img/logo.webp" alt="TrackIQ ITS, ke beranda" width="302" height="160"></a>
+      <button class="tombol-menu" type="button" aria-expanded="false" aria-controls="menu-utama">Menu</button>
+      <nav class="menu" id="menu-utama" aria-label="Menu utama">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="live.html">Live</a></li>
+          <li><a href="sesi.html">Sesi</a></li>
+          <li><a href="rekor.html" aria-current="page">Rekor</a></li>
+          <li><a href="cara-kerja.html">Cara kerja</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+          <li><a href="masuk.html">Masuk tim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="bagian">
+      <div class="wadah">
+        <p class="label label-ungu">Rekor lintasan</p>
+        <h1>Rekor di Sirkuit ITS</h1>
+        <p class="pengantar">Waktu dan kecepatan terbaik dari semua sesi yang dibuka tim. Angka ungu adalah rekor lintasan.</p>
+
+        <!-- Diisi oleh js/rekor.js: nilai terbaik setiap ukuran -->
+        <ul class="grid daftar-polos" id="daftar-rekor">
+          <li class="kartu">Memuat rekor…</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bagian bagian-putih" aria-labelledby="judul-banding">
+      <div class="wadah">
+        <h2 id="judul-banding">Bandingkan dua sesi</h2>
+        <p class="pengantar">Pilih dua sesi. Selisih setiap ukuran langsung dihitung tanpa memuat ulang halaman, dari angka lengkap sebelum dibulatkan.</p>
+
+        <div class="pilih-banding">
+          <div class="isian">
+            <label for="sesi-a">Sesi A</label>
+            <select id="sesi-a"></select>
+          </div>
+          <div class="isian">
+            <label for="sesi-b">Sesi B</label>
+            <select id="sesi-b"></select>
+          </div>
+        </div>
+
+        <!-- Diisi oleh js/rekor.js setiap kali pilihan sesi diganti -->
+        <ul class="grid daftar-polos" id="hasil-banding"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kaki">
+    <div class="wadah">
+      <div class="kaki-isi">
+        <div>
+          <img src="img/logo.webp" alt="TrackIQ ITS" width="302" height="160">
+          <p>Divisi telemetri tim riset Wiranala ITS. Merekam dan menyiarkan data kendaraan dari Sirkuit ITS.</p>
+        </div>
+        <div>
+          <h2>Alamat</h2>
+          <p>STP Otomotif, Institut Teknologi Sepuluh Nopember<br>Sirkuit ITS, Jl. Teknik Kimia, Keputih, Surabaya</p>
+        </div>
+        <div>
+          <h2>Hubungi kami</h2>
+          <ul>
+            <li><a href="kontak.html">WhatsApp dan formulir kontak</a></li>
+            <li><a href="mailto:trackiq.stp@gmail.com">trackiq.stp@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/trackiq.its/">Instagram @trackiq.its</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="kaki-bawah">© 2026 TrackIQ ITS. Redesain website oleh Kelompok 7, mata kuliah Pemrograman Web ITS.</p>
+    </div>
+  </footer>
+
+  <script src="js/menu.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/rekor.js"></script>
+</body>
+</html>

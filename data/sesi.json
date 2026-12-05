@@ -1,0 +1,36 @@
+[
+  {
+    "id": "10",
+    "nama": "Sesi #10",
+    "jenis": "Drag 400 m",
+    "tanggal": null,
+    "sumber": "RaceBox",
+    "catatan": "Waktu 0–100 km/j dan kecepatan puncak dihitung dari rekaman 10 sampel per detik.",
+    "rekaman": "data/rekaman-10.json",
+    "hasil": {
+      "waktu60ft": 2.959,
+      "waktu100m": 7.675,
+      "waktu200m": 11.674,
+      "waktu400m": 19.524,
+      "nolKeSeratus": 12.16,
+      "kecepatanPuncak": 104.7
+    }
+  },
+  {
+    "id": "09",
+    "nama": "Sesi #09",
+    "jenis": "Drag 400 m",
+    "tanggal": "2026-10-31",
+    "sumber": "RaceBox",
+    "catatan": "Waktu 0–100 km/j dihitung oleh TrackIQ dari data RaceBox.",
+    "rekaman": "data/rekaman-09.json",
+    "hasil": {
+      "waktu60ft": 2.565,
+      "waktu100m": 6.616,
+      "waktu200m": 10.314,
+      "waktu400m": 17.78,
+      "nolKeSeratus": 8.27,
+      "kecepatanPuncak": 111.2
+    }
+  }
+]

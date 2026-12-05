@@ -1,0 +1,8 @@
+# Pengaturan lokal editor dan Claude Code
+.claude/
+.vscode/
+
+# File bawaan sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini
