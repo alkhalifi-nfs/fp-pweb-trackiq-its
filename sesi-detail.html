@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Detail sesi · TrackIQ ITS</title>
   <meta name="description" content="Hasil lengkap satu sesi uji di Sirkuit ITS: waktu 60 ft, 100 m, 200 m, 400 m, 0–100 km/j, dan kecepatan puncak.">
-  <meta name="theme-color" content="#e3e4df">
+  <meta name="theme-color" content="#1d1f23">
 
-  <!-- Pratinjau saat tautan dibagikan di WhatsApp atau media sosial (Open Graph) -->
+  <!-- Pratinjau saat tautan dibagikan (Open Graph) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TrackIQ ITS">
   <meta property="og:locale" content="id_ID">
@@ -23,76 +23,121 @@
   <link rel="icon" href="img/ikon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,62.5..100,400..800;1,62.5..100,400..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="kepala">
-    <div class="wadah">
-      <a class="logo" href="index.html"><img src="img/logo.webp" alt="TrackIQ ITS, ke beranda" width="302" height="160"></a>
-      <button class="tombol-menu" type="button" aria-expanded="false" aria-controls="menu-utama">Menu</button>
+    <div class="wadah kepala-isi">
+      <a class="logo" href="index.html">TrackIQ <span>ITS</span></a>
+      <button class="tombol-menu" type="button" aria-expanded="false" aria-controls="menu-utama" aria-label="Menu">
+        <svg class="ikon-buka" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg>
+        <svg class="ikon-tutup" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
       <nav class="menu" id="menu-utama" aria-label="Menu utama">
         <ul>
-          <li><a href="index.html">Beranda</a></li>
-          <li><a href="live.html">Live</a></li>
+          <li><a href="produk.html">Produk</a></li>
+          <li><a href="cara-kerja.html">Cara kerja</a></li>
           <li><a href="sesi.html" aria-current="page">Sesi</a></li>
           <li><a href="rekor.html">Rekor</a></li>
-          <li><a href="cara-kerja.html">Cara kerja</a></li>
+          <li><a href="live.html"><span class="titik-live" aria-hidden="true"></span>Live</a></li>
           <li><a href="kontak.html">Kontak</a></li>
-          <li><a href="masuk.html">Masuk tim</a></li>
+          <li class="khusus-hp"><a href="https://trackiqits.com/login/">Masuk tim</a></li>
         </ul>
       </nav>
+      <div class="kepala-aksi">
+        <a class="tautan-masuk khusus-desktop" href="https://trackiqits.com/login/">Masuk tim</a>
+        <a class="tombol tombol-kecil tombol-kepala" href="pesan.html">Pesan unit</a>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- Semua isi di bawah diisi oleh js/sesi-detail.js sesuai alamat,
+    <!-- Isi di bawah diisi oleh js/sesi-detail.js sesuai alamat,
          misalnya sesi-detail.html?id=09 -->
-    <section class="bagian">
+    <section class="judul-halaman latar-beton">
       <div class="wadah">
-        <a class="tautan-kembali" href="sesi.html">← Semua sesi</a>
-        <p class="label" id="jenis-sesi">Sesi</p>
-        <h1 id="nama-sesi">Memuat sesi…</h1>
-        <p class="pengantar" id="info-sesi"></p>
-        <div class="deretan-tombol" id="aksi-sesi" hidden>
-          <a class="tombol tombol-merah" id="tautan-putar" href="live.html">Putar ulang di Live</a>
-          <a class="tombol" id="tautan-banding" href="rekor.html">Bandingkan dengan sesi lain</a>
+        <div>
+          <a class="tautan-kembali" href="sesi.html">← Semua sesi</a>
+          <h1 id="nama-sesi">Memuat sesi…</h1>
+        </div>
+        <div>
+          <p class="pengantar" id="info-sesi"></p>
+          <div class="deretan-tombol aksi-sesi" id="aksi-sesi" hidden>
+            <a class="tombol tombol-oranye" id="tautan-putar" href="live.html">Putar ulang di Live</a>
+            <a class="tombol tombol-garis" id="tautan-banding" href="rekor.html">Bandingkan sesi</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="bagian bagian-putih" id="bagian-hasil" aria-labelledby="judul-hasil">
-      <div class="wadah">
-        <h2 id="judul-hasil">Hasil resmi</h2>
-        <p class="catatan" id="catatan-sesi"></p>
-        <ul class="grid daftar-polos" id="hasil-sesi">
-          <li class="kartu">Memuat hasil…</li>
-        </ul>
+    <section class="bagian bagian-sambung latar-beton" id="bagian-hasil" aria-labelledby="judul-hasil">
+      <div class="wadah hasil-sesi">
+        <!-- Struk hasil resmi: satu baris untuk setiap ukuran -->
+        <div class="struk">
+          <div class="struk-kepala">
+            <p class="struk-merek">TrackIQ ITS</p>
+            <span class="lencana" id="lencana-sesi">Sesi</span>
+          </div>
+          <p class="struk-info"><b id="tanggal-sesi">Memuat…</b> <span class="catatan">Sirkuit ITS, Surabaya</span></p>
+          <dl id="hasil-sesi"></dl>
+          <p class="catatan struk-catatan" id="catatan-sesi"></p>
+        </div>
+
+        <div class="hasil-keterangan">
+          <h2 id="judul-hasil">Hasil resmi</h2>
+          <p class="pengantar">Semua angka dihitung dari rekaman lengkap 10 sampel per detik. Bila berbeda dengan angka di Live, rekaman MicroSD di modul yang jadi acuan.</p>
+          <ul class="daftar-kotak">
+            <li>60 ft sampai 400 m: waktu dari kendaraan diam sampai melewati jarak itu.</li>
+            <li>0–100 km/j: waktu dari diam sampai kecepatan 100 km/j.</li>
+            <li>Label <span class="lencana-rekor">Rekor lintasan</span> muncul pada angka terbaik dari semua sesi.</li>
+          </ul>
+          <a class="tombol tombol-garis tombol-bawah" href="cara-kerja.html">Cara data direkam</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="kaki">
+  <footer class="kaki latar-gelap">
     <div class="wadah">
       <div class="kaki-isi">
-        <div>
-          <img src="img/logo.webp" alt="TrackIQ ITS" width="302" height="160">
-          <p>Divisi telemetri tim riset Wiranala ITS. Merekam dan menyiarkan data kendaraan dari Sirkuit ITS.</p>
+        <div class="kaki-profil">
+          <a class="logo" href="index.html">TrackIQ <span>ITS</span></a>
+          <p>TrackIQ ITS adalah divisi tim riset Wiranala ITS. Kami membuat sistem telemetri kendaraan untuk pengujian di Sirkuit ITS.</p>
         </div>
-        <div>
-          <h2>Alamat</h2>
-          <p>STP Otomotif, Institut Teknologi Sepuluh Nopember<br>Sirkuit ITS, Jl. Teknik Kimia, Keputih, Surabaya</p>
-        </div>
-        <div>
-          <h2>Hubungi kami</h2>
+        <div class="kaki-halaman">
+          <h2>Halaman</h2>
           <ul>
-            <li><a href="kontak.html">WhatsApp dan formulir kontak</a></li>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="produk.html">Produk</a></li>
+            <li><a href="cara-kerja.html">Cara kerja</a></li>
+            <li><a href="sesi.html">Sesi</a></li>
+            <li><a href="rekor.html">Rekor</a></li>
+            <li><a href="live.html">Live</a></li>
+            <li><a href="pesan.html">Pesan unit</a></li>
+            <li><a href="https://trackiqits.com/login/">Masuk tim</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Kontak</h2>
+          <ul>
+            <li><a href="https://wa.me/628813373340?text=Halo%20TrackIQ%20ITS">WhatsApp 0881-3373-340</a></li>
             <li><a href="mailto:trackiq.stp@gmail.com">trackiq.stp@gmail.com</a></li>
             <li><a href="https://www.instagram.com/trackiq.its/">Instagram @trackiq.its</a></li>
           </ul>
         </div>
+        <div>
+          <h2>Lokasi</h2>
+          <ul>
+            <li>Sirkuit ITS, Jl. Teknik Kimia, Keputih, Surabaya</li>
+            <li>STP Otomotif, Institut Teknologi Sepuluh Nopember</li>
+          </ul>
+        </div>
       </div>
-      <p class="kaki-bawah">© 2026 TrackIQ ITS. Redesain website oleh Kelompok 7, mata kuliah Pemrograman Web ITS.</p>
+      <div class="kaki-bawah">
+        <p>TrackIQ ITS, divisi tim riset Wiranala ITS.</p>
+        <p>Redesain oleh Kelompok 7, Pemrograman Web ITS 2026.</p>
+      </div>
     </div>
   </footer>
 

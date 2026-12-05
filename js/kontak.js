@@ -88,7 +88,7 @@ formulir.addEventListener('submit', (event) => {
     return;
   }
 
-  // 2. Semua benar: susun pesan lalu buka aplikasi yang dipilih
+  // 2. Semua benar: susun pesan
   const data = {
     nama: formulir.elements.nama.value.trim(),
     email: formulir.elements.email.value.trim(),
@@ -97,15 +97,17 @@ formulir.addEventListener('submit', (event) => {
   };
   const isiPesan = susunPesan(data);
 
-  // encodeURIComponent mengubah spasi, baris baru, dan tanda baca
-  // agar aman dimasukkan ke alamat (URL)
-  if (formulir.elements.lewat.value === 'whatsapp') {
+  // 3. Buka aplikasi sesuai tombol yang ditekan.
+  //    event.submitter adalah tombol kirim yang ditekan.
+  //    encodeURIComponent mengubah spasi, baris baru, dan tanda baca
+  //    agar aman dimasukkan ke alamat (URL).
+  if (event.submitter.value === 'whatsapp') {
     window.open('https://wa.me/' + NOMOR_WHATSAPP + '?text=' + encodeURIComponent(isiPesan), '_blank');
-    statusKirim.innerHTML = '<p class="pesan pesan-berhasil">Pesan sudah disusun dan dibuka di WhatsApp. Tinggal tekan kirim di sana.</p>';
+    statusKirim.innerHTML = '<p class="pesan-berhasil">Pesan sudah disusun dan dibuka di WhatsApp. Tinggal tekan kirim di sana.</p>';
   } else {
     const subjek = 'Pesan dari website: ' + data.keperluan;
     location.href = 'mailto:' + EMAIL_TIM + '?subject=' + encodeURIComponent(subjek) + '&body=' + encodeURIComponent(isiPesan);
-    statusKirim.innerHTML = '<p class="pesan pesan-berhasil">Pesan sudah disusun di aplikasi email. Bila aplikasi tidak terbuka, kirim langsung ke ' + EMAIL_TIM + '.</p>';
+    statusKirim.innerHTML = '<p class="pesan-berhasil">Pesan sudah disusun di aplikasi email. Bila aplikasi tidak terbuka, kirim langsung ke ' + EMAIL_TIM + '.</p>';
   }
 });
 

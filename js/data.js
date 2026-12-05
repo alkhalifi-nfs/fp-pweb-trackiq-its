@@ -1,7 +1,7 @@
 // ================================================================
 // data.js: fungsi bersama untuk halaman yang memakai data sesi
-// Dipakai oleh beranda.js, sesi.js, sesi-detail.js, rekor.js, dan
-// live.js. File ini harus dimuat lebih dulu daripada file-file itu.
+// Dipakai oleh sesi.js, sesi-detail.js, rekor.js, dan live.js.
+// File ini harus dimuat lebih dulu daripada file-file itu.
 // ================================================================
 
 // Ukuran hasil sesi yang ditampilkan di website.

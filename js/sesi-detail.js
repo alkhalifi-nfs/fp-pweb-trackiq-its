@@ -3,15 +3,16 @@
 // Sesi dipilih lewat alamat halaman, misalnya sesi-detail.html?id=09
 // ================================================================
 
-const elJenisSesi = document.querySelector('#jenis-sesi');
 const elNamaSesi = document.querySelector('#nama-sesi');
 const elInfoSesi = document.querySelector('#info-sesi');
 const elAksiSesi = document.querySelector('#aksi-sesi');
 const elTautanPutar = document.querySelector('#tautan-putar');
 const elTautanBanding = document.querySelector('#tautan-banding');
 const elBagianHasil = document.querySelector('#bagian-hasil');
-const elCatatanSesi = document.querySelector('#catatan-sesi');
+const elLencanaSesi = document.querySelector('#lencana-sesi');
+const elTanggalSesi = document.querySelector('#tanggal-sesi');
 const elHasilSesi = document.querySelector('#hasil-sesi');
+const elCatatanSesi = document.querySelector('#catatan-sesi');
 
 async function tampilkanDetailSesi() {
   const id = new URLSearchParams(location.search).get('id');
@@ -35,27 +36,28 @@ async function tampilkanDetailSesi() {
     return;
   }
 
-  // Bagian atas: nama, tanggal, dan tombol
+  // Bagian atas: nama, jenis, tanggal, dan tombol
   document.title = sesi.nama + ' · TrackIQ ITS';
-  elJenisSesi.textContent = sesi.jenis;
   elNamaSesi.textContent = sesi.nama;
-  elInfoSesi.textContent = formatTanggal(sesi.tanggal) + ' · Data ' + sesi.sumber;
+  elInfoSesi.textContent = sesi.jenis + ' · ' + formatTanggal(sesi.tanggal) + ' · Data ' + sesi.sumber;
   elTautanPutar.href = 'live.html?sesi=' + sesi.id;
-  elTautanBanding.href = 'rekor.html?a=' + sesi.id;
+  elTautanBanding.href = 'rekor.html?a=' + sesi.id + '#judul-banding';
   elAksiSesi.hidden = false;
 
-  // Hasil resmi: satu kartu untuk setiap ukuran.
-  // Nilai yang menjadi rekor lintasan diberi kelas "rekor" (angka ungu).
+  // Struk hasil resmi: satu baris untuk setiap ukuran.
+  // Nilai yang menjadi rekor lintasan diberi label "Rekor lintasan".
+  elLencanaSesi.textContent = sesi.nama;
+  elTanggalSesi.textContent = formatTanggal(sesi.tanggal);
   elCatatanSesi.textContent = sesi.catatan;
   elHasilSesi.innerHTML = UKURAN.map((ukuran) => {
     const nilai = sesi.hasil[ukuran.kunci];
     const pegangRekor = cariRekor(semuaSesi, ukuran).sesi.id === sesi.id;
+    const labelRekor = pegangRekor ? '<span class="lencana-rekor">Rekor lintasan</span>' : '';
     return `
-      <li class="kartu kartu-hasil${pegangRekor ? ' rekor' : ''}">
-        <h3 class="judul-kecil">${ukuran.nama}</h3>
-        <strong>${tulisNilai(nilai, ukuran)}</strong>
-        ${pegangRekor ? '<p class="label label-ungu">Rekor lintasan</p>' : ''}
-      </li>`;
+      <div class="struk-baris">
+        <dt>${ukuran.nama} ${labelRekor}</dt>
+        <dd class="struk-nilai"><b class="angka-l">${formatAngka(nilai, ukuran.desimal)}</b> <span class="struk-satuan">${ukuran.satuan}</span></dd>
+      </div>`;
   }).join('');
 }
 

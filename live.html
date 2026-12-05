@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Live · TrackIQ ITS</title>
   <meta name="description" content="Ikuti kecepatan, jarak, waktu, dan posisi kendaraan di Sirkuit ITS secara langsung dari HP, tanpa akun.">
-  <meta name="theme-color" content="#e3e4df">
+  <meta name="theme-color" content="#1d1f23">
 
-  <!-- Pratinjau saat tautan dibagikan di WhatsApp atau media sosial (Open Graph) -->
+  <!-- Pratinjau saat tautan dibagikan (Open Graph) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TrackIQ ITS">
   <meta property="og:locale" content="id_ID">
@@ -23,123 +23,174 @@
   <link rel="icon" href="img/ikon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,62.5..100,400..800;1,62.5..100,400..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="kepala">
-    <div class="wadah">
-      <a class="logo" href="index.html"><img src="img/logo.webp" alt="TrackIQ ITS, ke beranda" width="302" height="160"></a>
-      <button class="tombol-menu" type="button" aria-expanded="false" aria-controls="menu-utama">Menu</button>
+    <div class="wadah kepala-isi">
+      <a class="logo" href="index.html">TrackIQ <span>ITS</span></a>
+      <button class="tombol-menu" type="button" aria-expanded="false" aria-controls="menu-utama" aria-label="Menu">
+        <svg class="ikon-buka" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg>
+        <svg class="ikon-tutup" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
       <nav class="menu" id="menu-utama" aria-label="Menu utama">
         <ul>
-          <li><a href="index.html">Beranda</a></li>
-          <li><a href="live.html" aria-current="page">Live</a></li>
+          <li><a href="produk.html">Produk</a></li>
+          <li><a href="cara-kerja.html">Cara kerja</a></li>
           <li><a href="sesi.html">Sesi</a></li>
           <li><a href="rekor.html">Rekor</a></li>
-          <li><a href="cara-kerja.html">Cara kerja</a></li>
+          <li><a href="live.html" aria-current="page"><span class="titik-live" aria-hidden="true"></span>Live</a></li>
           <li><a href="kontak.html">Kontak</a></li>
-          <li><a href="masuk.html">Masuk tim</a></li>
+          <li class="khusus-hp"><a href="https://trackiqits.com/login/">Masuk tim</a></li>
         </ul>
       </nav>
+      <div class="kepala-aksi">
+        <a class="tautan-masuk khusus-desktop" href="https://trackiqits.com/login/">Masuk tim</a>
+        <a class="tombol tombol-kecil tombol-kepala" href="pesan.html">Pesan unit</a>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="live-atas">
+    <section class="judul-halaman latar-gelap">
       <div class="wadah">
-        <p class="label label-merah label-live">Live</p>
-        <!-- Judul dan keterangan diisi oleh js/live.js sesuai sesi yang diputar -->
-        <h1 id="judul-sesi">Memuat sesi…</h1>
-        <p class="pengantar" id="keterangan-sesi">Angka kecepatan, jarak, waktu, dan posisi kendaraan diperbarui terus tanpa perlu memuat ulang halaman.</p>
+        <h1>Live</h1>
+        <!-- Keterangan diisi oleh js/live.js sesuai sesi yang diputar -->
+        <p class="pengantar" id="keterangan-sesi">Kecepatan, jarak, waktu, dan posisi kendaraan diperbarui terus tanpa perlu memuat ulang halaman.</p>
       </div>
     </section>
 
-    <div class="wadah live-isi">
-      <!-- Kolom kiri: angka langsung, status data, dan tombol kontrol -->
-      <div>
-        <section class="panel-kecepatan" aria-label="Angka langsung">
-          <p class="kecepatan"><b id="kecepatan">0</b><span>km/j</span></p>
-          <dl class="angka">
-            <div>
-              <dt>Jarak dari start</dt>
-              <dd><span id="jarak">0</span> m</dd>
+    <section class="latar-gelap" aria-label="Data langsung">
+      <div class="wadah tata-live">
+        <!-- Kolom kiri: kartu Live, status data, dan tombol kontrol -->
+        <div class="kolom-live">
+          <div class="kartu-live">
+            <div class="kartu-live-atas">
+              <span class="label-live"><span class="titik-live" aria-hidden="true"></span>Live</span>
+              <span class="pil pil-redup" id="nama-putar">Memuat sesi…</span>
             </div>
-            <div>
-              <dt>Waktu run</dt>
-              <dd><span id="waktu">0,0</span> s</dd>
-            </div>
-          </dl>
-        </section>
+            <p class="kartu-live-kecepatan"><b id="kecepatan">0</b><span>km/j</span></p>
 
-        <!-- Status data: berubah menjadi "Data tertunda" bila data berhenti masuk -->
-        <div class="status menunggu" id="status">
-          <p role="status"><b id="status-judul">Menunggu data</b> <span id="status-keterangan">Rekaman sedang dimuat.</span></p>
-          <p class="catatan">Sampel terakhir <span id="sampel-terakhir">0,0</span> detik lalu</p>
+            <!-- Grafik kecepatan. Garis oranye digambar oleh js/live.js:
+                 makin ke kanan makin lama, makin ke atas makin cepat. -->
+            <div class="grafik">
+              <svg class="grafik-live" viewBox="0 0 400 140" width="400" height="140" role="img" aria-label="Grafik kecepatan selama run">
+                <path class="garis-bantu" d="M0 40H400M0 70H400M0 100H400"/>
+                <path class="garis-dasar" d="M0 130H400"/>
+                <polyline id="grafik-kecepatan" points=""/>
+                <circle class="titik-grafik" id="titik-grafik" cx="0" cy="130" r="5"/>
+              </svg>
+            </div>
+
+            <dl class="statistik">
+              <div>
+                <dt>Jarak</dt>
+                <dd><b id="jarak">0</b> m</dd>
+              </div>
+              <div>
+                <dt>Waktu</dt>
+                <dd><b id="waktu">0,0</b> s</dd>
+              </div>
+              <div>
+                <dt>60 ft</dt>
+                <dd><b id="waktu-60ft">–</b> s</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Status data: berubah menjadi "Data tertunda" bila data berhenti masuk -->
+          <div class="status" id="status">
+            <p role="status"><b id="status-judul">Menunggu data</b> <span id="status-keterangan">Rekaman sedang dimuat.</span></p>
+            <p class="catatan">Sampel terakhir <span id="sampel-terakhir">0,0</span> detik lalu</p>
+          </div>
+
+          <div class="deretan-tombol">
+            <button class="tombol tombol-oranye" type="button" id="tombol-jeda">Jeda</button>
+            <button class="tombol tombol-garis-terang" type="button" id="tombol-ulangi">Ulangi dari start</button>
+            <button class="tombol tombol-garis-terang" type="button" id="tombol-sinyal" aria-pressed="false">Simulasikan sinyal putus</button>
+          </div>
         </div>
 
-        <div class="deretan-tombol kontrol">
-          <button class="tombol" type="button" id="tombol-jeda">Jeda</button>
-          <button class="tombol" type="button" id="tombol-ulangi">Ulangi dari start</button>
-          <button class="tombol" type="button" id="tombol-sinyal" aria-pressed="false">Simulasikan sinyal putus</button>
+        <!-- Kolom kanan: peta posisi, menara waktu, pilihan sesi -->
+        <div class="kolom-live">
+          <section class="panel" aria-labelledby="judul-posisi">
+            <h2 id="judul-posisi">Posisi di lintasan</h2>
+            <!-- Peta: gambar lintasan, jejak yang sudah dilewati, dan titik kendaraan.
+                 Koordinat x dan y titik diambil dari rekaman (lihat data/rekaman-09.json).
+                 Label Start dan 400 m ditaruh di atas peta dengan posisi persen. -->
+            <div class="peta-gambar">
+              <svg class="peta" viewBox="0 0 695 142" role="img" aria-label="Peta lintasan dengan titik posisi kendaraan">
+                <image href="img/lintasan.svg" width="695" height="142"/>
+                <polyline class="jejak" id="jejak" points=""/>
+                <circle class="penanda" cx="568.8" cy="42.9" r="6"/>
+                <circle class="penanda" cx="171" cy="93.5" r="6"/>
+                <circle class="titik-kendaraan" id="titik-kendaraan" cx="568.8" cy="42.9" r="11"/>
+              </svg>
+              <span class="peta-label" style="left: 78%; top: 42%;">Start</span>
+              <span class="peta-label" style="left: 21%; top: 74%;">400 m</span>
+            </div>
+            <div class="progres" aria-hidden="true"><div id="progres-isi"></div></div>
+            <p class="progres-label"><span>Start</span><span>Finis 400 m</span></p>
+          </section>
+
+          <section class="panel" aria-labelledby="judul-menara">
+            <h2 id="judul-menara">Menara waktu</h2>
+            <!-- Diisi oleh js/live.js saat kendaraan melewati tiap titik -->
+            <ol class="menara" id="menara"></ol>
+            <p class="catatan">Dihitung langsung dari 10 sampel per detik. Angka resmi tiap sesi ada di halaman <a href="sesi.html">Sesi</a>.</p>
+          </section>
+
+          <section class="panel" aria-labelledby="judul-sesi-lain">
+            <h2 id="judul-sesi-lain">Putar sesi lain</h2>
+            <!-- Diisi oleh js/live.js: satu tombol untuk setiap sesi -->
+            <ul class="pilihan-sesi" id="pilihan-sesi"></ul>
+          </section>
         </div>
       </div>
-
-      <!-- Kolom kanan: peta posisi, menara waktu, pilihan sesi -->
-      <div>
-        <section class="kartu" aria-labelledby="judul-posisi">
-          <h2 class="judul-kecil" id="judul-posisi">Posisi di lintasan</h2>
-          <!-- Peta: gambar lintasan, jejak yang sudah dilewati, dan titik kendaraan.
-               Koordinat x dan y titik diambil dari rekaman (lihat data/rekaman-09.json). -->
-          <svg class="peta" viewBox="0 0 695 142" role="img" aria-label="Peta lintasan dengan titik posisi kendaraan">
-            <image href="img/lintasan.svg" width="695" height="142"/>
-            <polyline class="jejak" id="jejak" points=""/>
-            <circle class="penanda" cx="568.8" cy="42.9" r="6"/>
-            <text class="teks-penanda" x="540" y="72">START</text>
-            <circle class="penanda" cx="171" cy="93.5" r="6"/>
-            <text class="teks-penanda" x="146" y="128">400 m</text>
-            <circle class="titik-kendaraan" id="titik-kendaraan" cx="568.8" cy="42.9" r="11"/>
-          </svg>
-          <div class="progres" aria-hidden="true"><div id="progres-isi"></div></div>
-          <p class="progres-label"><span>Start</span><span>Finis 400 m</span></p>
-        </section>
-
-        <section class="kartu" aria-labelledby="judul-menara">
-          <h2 class="judul-kecil" id="judul-menara">Menara waktu</h2>
-          <!-- Diisi oleh js/live.js saat kendaraan melewati tiap titik -->
-          <ol class="daftar-polos menara" id="menara"></ol>
-          <p class="catatan">Dihitung langsung dari 10 sampel per detik. Angka resmi tiap sesi ada di halaman <a href="sesi.html">Sesi</a>.</p>
-        </section>
-
-        <section class="kartu" aria-labelledby="judul-sesi-lain">
-          <h2 class="judul-kecil" id="judul-sesi-lain">Putar sesi lain</h2>
-          <ul class="daftar-polos deretan-tombol" id="pilihan-sesi"></ul>
-        </section>
-      </div>
-    </div>
+    </section>
   </main>
 
-  <footer class="kaki">
+  <footer class="kaki latar-gelap">
     <div class="wadah">
       <div class="kaki-isi">
-        <div>
-          <img src="img/logo.webp" alt="TrackIQ ITS" width="302" height="160">
-          <p>Divisi telemetri tim riset Wiranala ITS. Merekam dan menyiarkan data kendaraan dari Sirkuit ITS.</p>
+        <div class="kaki-profil">
+          <a class="logo" href="index.html">TrackIQ <span>ITS</span></a>
+          <p>TrackIQ ITS adalah divisi tim riset Wiranala ITS. Kami membuat sistem telemetri kendaraan untuk pengujian di Sirkuit ITS.</p>
         </div>
-        <div>
-          <h2>Alamat</h2>
-          <p>STP Otomotif, Institut Teknologi Sepuluh Nopember<br>Sirkuit ITS, Jl. Teknik Kimia, Keputih, Surabaya</p>
-        </div>
-        <div>
-          <h2>Hubungi kami</h2>
+        <div class="kaki-halaman">
+          <h2>Halaman</h2>
           <ul>
-            <li><a href="kontak.html">WhatsApp dan formulir kontak</a></li>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="produk.html">Produk</a></li>
+            <li><a href="cara-kerja.html">Cara kerja</a></li>
+            <li><a href="sesi.html">Sesi</a></li>
+            <li><a href="rekor.html">Rekor</a></li>
+            <li><a href="live.html">Live</a></li>
+            <li><a href="pesan.html">Pesan unit</a></li>
+            <li><a href="https://trackiqits.com/login/">Masuk tim</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Kontak</h2>
+          <ul>
+            <li><a href="https://wa.me/628813373340?text=Halo%20TrackIQ%20ITS">WhatsApp 0881-3373-340</a></li>
             <li><a href="mailto:trackiq.stp@gmail.com">trackiq.stp@gmail.com</a></li>
             <li><a href="https://www.instagram.com/trackiq.its/">Instagram @trackiq.its</a></li>
           </ul>
         </div>
+        <div>
+          <h2>Lokasi</h2>
+          <ul>
+            <li>Sirkuit ITS, Jl. Teknik Kimia, Keputih, Surabaya</li>
+            <li>STP Otomotif, Institut Teknologi Sepuluh Nopember</li>
+          </ul>
+        </div>
       </div>
-      <p class="kaki-bawah">© 2026 TrackIQ ITS. Redesain website oleh Kelompok 7, mata kuliah Pemrograman Web ITS.</p>
+      <div class="kaki-bawah">
+        <p>TrackIQ ITS, divisi tim riset Wiranala ITS.</p>
+        <p>Redesain oleh Kelompok 7, Pemrograman Web ITS 2026.</p>
+      </div>
     </div>
   </footer>
 

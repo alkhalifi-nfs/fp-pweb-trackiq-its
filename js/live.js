@@ -7,8 +7,8 @@
 // 2. Ambil data sesi (data/sesi.json) dan rekamannya
 //    (misalnya data/rekaman-09.json).
 // 3. Setiap 1/10 detik terima satu sampel, lalu perbarui angka
-//    kecepatan, jarak, waktu, dan titik di peta TANPA memuat ulang
-//    halaman.
+//    kecepatan, jarak, waktu, grafik, dan titik di peta TANPA memuat
+//    ulang halaman.
 // 4. Setiap 1/4 detik periksa: bila lebih dari 1 detik tidak ada
 //    sampel baru, tampilkan keterangan "Data tertunda".
 //
@@ -50,11 +50,14 @@ const TEKS_STATUS = {
 };
 
 // Elemen halaman yang diubah oleh skrip ini
-const elJudul = document.querySelector('#judul-sesi');
 const elKeterangan = document.querySelector('#keterangan-sesi');
+const elNamaPutar = document.querySelector('#nama-putar');
 const elKecepatan = document.querySelector('#kecepatan');
 const elJarak = document.querySelector('#jarak');
 const elWaktu = document.querySelector('#waktu');
+const elWaktu60ft = document.querySelector('#waktu-60ft');
+const elGrafik = document.querySelector('#grafik-kecepatan');
+const elTitikGrafik = document.querySelector('#titik-grafik');
 const elStatus = document.querySelector('#status');
 const elStatusJudul = document.querySelector('#status-judul');
 const elStatusKeterangan = document.querySelector('#status-keterangan');
@@ -77,6 +80,7 @@ let sampelTertahan = 0;          // sampel yang ditahan modul selama sinyal putu
 let waktuDataTerakhir = Date.now(); // kapan sampel terakhir diterima (milidetik)
 let statusSekarang = '';         // status yang sedang tampil
 let titikJejak = [];             // titik yang sudah dilewati, untuk garis di peta
+let titikGrafik = [];            // titik untuk garis grafik kecepatan
 let waktuGaris = {};             // waktu yang sudah tercatat, misalnya { '60 ft': 2.54 }
 let jarakSebelumnya = null;      // jarak di sampel sebelumnya (meter)
 let waktuSebelumnya = null;      // waktu run di sampel sebelumnya (detik)
@@ -94,14 +98,15 @@ async function mulai() {
     sesi = cariSesi(semuaSesi, idSesi) || cariSesi(semuaSesi, SESI_BAWAAN);
     rekaman = await ambilJson(sesi.rekaman);
   } catch (error) {
-    elJudul.textContent = 'Data belum bisa dimuat';
+    elNamaPutar.textContent = 'Data belum bisa dimuat';
     elKeterangan.textContent = error.message;
     return;
   }
 
-  elJudul.textContent = sesi.nama + ' · ' + sesi.jenis;
+  elNamaPutar.textContent = 'Putar ulang ' + sesi.nama;
   elKeterangan.textContent = 'Memutar ulang rekaman asli ' + sesi.sumber + ' dari ' + sesi.nama +
-    ' dengan kecepatan nyata, sebagai contoh siaran langsung. Nanti datanya datang langsung dari modul TrackIQ lewat 4G.';
+    ' (' + sesi.jenis + ') dengan kecepatan nyata, sebagai contoh siaran langsung. ' +
+    'Nanti datanya datang langsung dari modul TrackIQ lewat 4G.';
   tampilkanPilihanSesi(semuaSesi, sesi);
 
   ulangiDariStart();
@@ -113,7 +118,7 @@ async function mulai() {
 function tampilkanPilihanSesi(semuaSesi, sesiAktif) {
   elPilihanSesi.innerHTML = semuaSesi.map((sesi) => {
     const tandaAktif = sesi.id === sesiAktif.id ? ' aria-current="page"' : '';
-    return `<li><a class="tombol" href="live.html?sesi=${sesi.id}"${tandaAktif}>${sesi.nama}</a></li>`;
+    return `<li><a class="tombol tombol-kecil tombol-garis-terang" href="live.html?sesi=${sesi.id}"${tandaAktif}>${sesi.nama}</a></li>`;
   }).join('');
 }
 
@@ -148,10 +153,19 @@ function terimaSampel(nomor) {
   // Waktu run dihitung dari nomor sampel. Sebelum start nilainya 0.
   const waktu = Math.max(0, (nomor - rekaman.mulai) / rekaman.hz);
 
-  // Angka besar di panel
+  // Angka besar di kartu Live
   elKecepatan.textContent = formatAngka(kecepatan, 0);
   elJarak.textContent = formatAngka(jarak, 0);
   elWaktu.textContent = formatAngka(waktu, 1);
+
+  // Grafik kecepatan: lebar 400 mewakili seluruh rekaman,
+  // garis dasar di y = 130, dan 1 km/j = 1 satuan ke atas
+  const xGrafik = nomor / (rekaman.sampel.length - 1) * 400;
+  const yGrafik = 130 - kecepatan;
+  titikGrafik.push(xGrafik + ',' + yGrafik);
+  elGrafik.setAttribute('points', titikGrafik.join(' '));
+  elTitikGrafik.setAttribute('cx', xGrafik);
+  elTitikGrafik.setAttribute('cy', yGrafik);
 
   // Titik kendaraan dan jejaknya di peta
   elTitik.setAttribute('cx', x);
@@ -183,12 +197,16 @@ function catatGarisWaktu(jarak, waktu) {
   waktuSebelumnya = waktu;
 }
 
+// Menara waktu di panel kanan, dan angka 60 ft di kartu Live
 function tampilkanMenaraWaktu() {
   elMenara.innerHTML = GARIS_WAKTU.map((garis) => {
     const waktu = waktuGaris[garis.nama];
     const teks = waktu === undefined ? '—' : formatAngka(waktu, 2) + ' s';
     return `<li><span>${garis.nama}</span><b>${teks}</b></li>`;
   }).join('');
+
+  const waktu60ft = waktuGaris['60 ft'];
+  elWaktu60ft.textContent = waktu60ft === undefined ? '–' : formatAngka(waktu60ft, 2);
 }
 
 
@@ -225,6 +243,7 @@ function ulangiDariStart() {
   nomorSampel = 0;
   sampelTertahan = 0;
   titikJejak = [];
+  titikGrafik = [];
   waktuGaris = {};
   jarakSebelumnya = null;
   waktuSebelumnya = null;

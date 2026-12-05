@@ -1,40 +1,76 @@
 /* =============================================================
    TrackIQ ITS: satu file gaya untuk semua halaman
+   Mengikuti desain Figma "TrackIQ ITS - Revisi UI v2".
 
    Isi file:
-    1. Warna dan dasar
-    2. Tata letak
-    3. Tombol dan label
-    4. Header dan menu
-    5. Footer
-    6. Komponen umum (kartu, angka, pesan)
-    7. Beranda
-    8. Live
-    9. Sesi dan rekor
-   10. Formulir (kontak dan masuk)
-   11. Layar lebar (mulai 900 px)
+    1. Warna dan huruf (token dari Figma)
+    2. Dasar halaman
+    3. Tata letak dan warna latar
+    4. Judul, teks, dan angka
+    5. Tombol
+    6. Header dan menu
+    7. Footer
+    8. Komponen bersama (label, daftar, harga, struk, judul halaman)
+    9. Beranda
+   10. Produk
+   11. Formulir dan halaman Pesan unit
+   12. Live
+   13. Sesi, rekor, cara kerja, dan kontak
 
    Gaya ditulis untuk HP dulu (mobile first). Aturan untuk layar
-   lebar ada di bagian 11, di dalam @media (min-width: 900px).
+   lebar ditulis tepat di bawah komponennya, di dalam
+   @media (min-width: 1024px). Beberapa memakai 600px (tablet).
    ============================================================= */
 
 
-/* 1. Warna dan dasar ------------------------------------------ */
+/* 1. Warna dan huruf ------------------------------------------ */
 
 :root {
-  --hitam: #17181b;       /* teks judul dan panel gelap */
-  --kertas: #e3e4df;      /* latar halaman */
-  --panel: #f1f2ee;       /* latar peta */
-  --garis: #cfd1ca;       /* garis tepi */
-  --teks: #2e3036;        /* teks biasa */
-  --teks-pudar: #4a4c52;  /* keterangan kecil */
-  --abu: #b9bcc2;         /* teks di atas latar gelap */
-  --merah: #e0261b;       /* tombol utama dan LIVE */
-  --merah-tua: #b3140b;   /* pesan error */
-  --ungu: #7a2bf0;        /* rekor lintasan */
-  --hijau: #0f7a3c;       /* WhatsApp dan pesan berhasil */
-  --kuning: #ffc21a;      /* data tertunda */
+  /* Nama warna sama dengan variabel di Figma */
+  --aspal-900: #1d1f23;
+  --aspal-800: #25282d;
+  --aspal-700: #30343a;
+  --aspal-600: #454a52;
+  --oranye: #ff5a1f;
+  --oranye-tua: #b93807;
+  --hijau-live: #3bd27f;
+  --redup-gelap: #a9adb5;   /* teks redup di latar gelap */
+  --redup-terang: #5e636b;  /* teks redup di latar terang */
+  --marka: #fbfbf9;         /* putih kertas: kartu, struk, isian */
+  --beton-300: #c2c5be;
+  --beton-200: #dddfd9;
+  --beton-100: #eeefeb;
+  --putih: #ffffff;
+  --merah-muda: #fce8e5;
+  --merah: #b42318;
+
+  --huruf-teks: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --huruf-judul: "Big Shoulders Display", "Arial Narrow", sans-serif;
+
+  /* Jarak isi ke tepi layar: 16 px di HP, 32 px di tablet, 64 px di desktop */
+  --tepi: 16px;
+
+  /* Warna yang ikut berubah sesuai latar (lihat bagian 3) */
+  --warna-redup: var(--redup-terang);
+  --warna-aksen: var(--oranye);
+  --warna-garis: var(--beton-300);
+  --warna-fokus: var(--aspal-900);
 }
+
+@media (min-width: 600px) {
+  :root {
+    --tepi: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --tepi: 64px;
+  }
+}
+
+
+/* 2. Dasar halaman -------------------------------------------- */
 
 * {
   box-sizing: border-box;
@@ -42,12 +78,11 @@
 
 body {
   margin: 0;
-  font-family: "Saira", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  color: var(--teks);
-  background: var(--kertas);
-  font-variant-numeric: tabular-nums; /* angka sama lebar agar tidak bergoyang */
+  font-family: var(--huruf-teks);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--aspal-900);
+  background: var(--beton-100);
 }
 
 img,
@@ -62,967 +97,2985 @@ a {
   text-underline-offset: 3px;
 }
 
-h1,
-h2,
-h3 {
-  margin: 0 0 0.4em;
-  color: var(--hitam);
-  font-style: italic;
-  font-weight: 800;
-  font-stretch: 75%; /* huruf dipadatkan, khas papan waktu balap */
-  line-height: 1;
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 
-h1 {
-  font-size: clamp(2.75rem, 10vw, 5.5rem);
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
 }
 
-h2 {
-  font-size: clamp(2rem, 6vw, 3.25rem);
+/* Semua daftar di situs ini diberi gaya sendiri, jadi titiknya dihapus */
+ul,
+ol {
+  padding: 0;
+  list-style: none;
 }
 
-h3 {
-  font-size: 1.5rem;
-}
-
-p {
-  margin: 0 0 1em;
-}
-
+/* Garis fokus saat berpindah dengan tombol Tab di keyboard */
 :focus-visible {
-  outline: 3px solid var(--ungu);
+  outline: 3px solid var(--warna-fokus);
   outline-offset: 3px;
 }
 
-/* Teks untuk pembaca layar saja, tidak terlihat di layar */
+/* Atribut hidden selalu menang, walaupun elemennya diberi display lain */
+[hidden] {
+  display: none !important;
+}
+
+/* Teks yang hanya dibacakan pembaca layar */
 .tersembunyi {
   position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
-/* Elemen beratribut hidden selalu disembunyikan, walaupun kelasnya
-   mengatur display (misalnya .deretan-tombol memakai display: flex) */
-[hidden] {
-  display: none !important;
+/* Elemen yang hanya tampil di HP atau hanya di desktop */
+@media (max-width: 1023px) {
+  .khusus-desktop {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .khusus-hp {
+    display: none !important;
+  }
 }
 
 
-/* 2. Tata letak ----------------------------------------------- */
+/* 3. Tata letak dan warna latar ------------------------------- */
 
+/* Wadah: isi paling lebar 1152 px dan berada di tengah layar */
 .wadah {
-  max-width: 1120px;
+  max-width: calc(1152px + 2 * var(--tepi));
   margin: 0 auto;
-  padding: 0 16px; /* jarak 16 px dari tepi layar HP */
+  padding: 0 var(--tepi);
 }
 
 .bagian {
   padding: 56px 0;
 }
 
-.bagian-putih {
-  background: #fff;
-  border-top: 1px solid var(--garis);
-  border-bottom: 1px solid var(--garis);
+@media (min-width: 1024px) {
+  .bagian {
+    padding: 96px 0;
+  }
 }
 
-.bagian-gelap {
-  background: var(--hitam);
-  color: var(--abu);
+/* Kelas latar mengatur warna latar sekaligus warna teks di atasnya */
+.latar-terang {
+  background: var(--beton-100);
 }
 
-.bagian-gelap h2,
-.bagian-gelap h3 {
-  color: #fff;
+.latar-beton {
+  background: var(--beton-200);
 }
 
-.pengantar {
-  max-width: 38em;
-  font-size: 1.2rem;
+.latar-oranye {
+  background: var(--oranye);
+  color: var(--aspal-900);
+  --warna-redup: var(--aspal-900);
+  --warna-aksen: var(--aspal-900);
+  --warna-garis: rgba(29, 31, 35, 0.25);
+  --warna-fokus: var(--aspal-900);
 }
 
-/* Kolom otomatis: 1 kolom di HP, bertambah sendiri di layar lebar */
-.grid {
-  display: grid;
+.latar-gelap {
+  background: var(--aspal-900);
+  color: var(--putih);
+  --warna-redup: var(--redup-gelap);
+  --warna-aksen: var(--oranye);
+  --warna-garis: var(--aspal-600);
+  --warna-fokus: var(--oranye);
+}
+
+/* Kepala bagian: judul, lalu pengantar atau tombol di sebelah kanannya */
+.kepala-bagian {
+  display: flex;
+  flex-direction: column;
   gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  margin-bottom: 32px;
 }
 
-.daftar-polos {
-  list-style: none;
+.kepala-bagian h2 + .catatan {
+  margin-top: 16px;
+}
+
+@media (min-width: 1024px) {
+  .kepala-bagian {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 48px;
+    margin-bottom: 56px;
+  }
+
+  .kepala-bagian > .pengantar {
+    max-width: 400px;
+  }
+}
+
+
+/* 4. Judul, teks, dan angka ----------------------------------- */
+
+h1,
+h2,
+h3 {
   margin: 0;
-  padding: 0;
+  font-family: var(--huruf-judul);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 64px;    /* Display/XL versi HP */
+  line-height: 60px;
+}
+
+h2 {
+  font-size: 44px;    /* Display/L versi HP */
+  line-height: 40px;
+}
+
+h3 {
+  font-size: 32px;    /* Display/S */
+  line-height: 34px;
+  font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+  h1 {
+    font-size: 88px;
+    line-height: 80px;
+  }
+
+  h2 {
+    font-size: 64px;
+    line-height: 60px;
+  }
+}
+
+/* Judul kecil berhuruf biasa (Title/M), misalnya "Pilih unit" */
+.judul-teks {
+  font-family: var(--huruf-teks);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+/* Judul sedang 44 px (Display/M), misalnya "Datang atau hubungi langsung" */
+.judul-sedang {
+  font-size: 44px;
+  line-height: 40px;
+}
+
+@media (min-width: 1024px) {
+  .judul-sedang {
+    line-height: 44px;
+  }
+}
+
+/* Paragraf pembuka (Body/L) */
+.pengantar {
+  color: var(--warna-redup);
+}
+
+@media (min-width: 1024px) {
+  .pengantar {
+    font-size: 20px;
+    line-height: 30px;
+  }
+}
+
+/* Teks keterangan kecil (Body/S) */
+.catatan {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--warna-redup);
+}
+
+/* Label kecil (Label/S) */
+.label-kecil {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+/* Angka besar ala papan waktu */
+.angka-m {
+  font-family: var(--huruf-judul);
+  font-size: 44px;    /* Numeral/M */
+  line-height: 44px;
+  font-weight: 800;
+}
+
+.angka-s {
+  font-family: var(--huruf-judul);
+  font-size: 32px;    /* Numeral/S */
+  line-height: 32px;
+  font-weight: 800;
+}
+
+.angka-l {
+  font-family: var(--huruf-judul);
+  font-size: 44px;
+  line-height: 44px;
+  font-weight: 900;
+}
+
+@media (min-width: 1024px) {
+  .angka-l {
+    font-size: 64px;  /* Numeral/L */
+    line-height: 60px;
+  }
 }
 
 
-/* 3. Tombol dan label ----------------------------------------- */
+/* 5. Tombol --------------------------------------------------- */
 
+/* Tombol L (tinggi 52 px). Warna bawaan: gelap */
 .tombol {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 0 22px;
-  border: 2px solid var(--hitam);
-  background: transparent;
-  color: var(--hitam);
-  font: inherit;
-  font-weight: 700;
-  font-style: italic;
+  gap: 8px;
+  min-height: 52px;
+  padding: 12px 28px;
+  border: 2px solid var(--aspal-900);
+  border-radius: 6px;
+  background: var(--aspal-900);
+  color: var(--putih);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
 }
 
-.tombol:hover,
-.tombol[aria-current="page"] {
-  background: var(--hitam);
-  color: #fff;
+.tombol:hover {
+  background: var(--aspal-700);
+  border-color: var(--aspal-700);
 }
 
-.tombol-merah {
-  border-color: var(--merah);
-  background: var(--merah);
-  color: #fff;
+.tombol-oranye {
+  background: var(--oranye);
+  border-color: var(--oranye);
+  color: var(--aspal-900);
 }
 
-.tombol-merah:hover {
-  border-color: var(--merah-tua);
-  background: var(--merah-tua);
+.tombol-oranye:hover {
+  background: #ff7a4a;
+  border-color: #ff7a4a;
 }
 
-.tombol-hijau {
-  border-color: var(--hijau);
-  background: var(--hijau);
-  color: #fff;
+/* Tombol bergaris: latar transparan, garis 2 px */
+.tombol-garis {
+  background: transparent;
+  border-color: var(--aspal-900);
+  color: var(--aspal-900);
 }
 
-.tombol-hijau:hover {
-  border-color: #0a5c2d;
-  background: #0a5c2d;
+.tombol-garis:hover {
+  background: rgba(29, 31, 35, 0.08);
+  border-color: var(--aspal-900);
 }
 
-.bagian-gelap .tombol:not(.tombol-merah) {
-  border-color: #fff;
-  color: #fff;
+.tombol-garis-terang {
+  background: transparent;
+  border-color: var(--putih);
+  color: var(--putih);
 }
 
-.bagian-gelap .tombol:not(.tombol-merah):hover {
-  background: #fff;
-  color: var(--hitam);
+.tombol-garis-terang:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--putih);
 }
 
+/* Tombol S (tinggi 44 px), dipakai di header */
+.tombol-kecil {
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.tombol-penuh {
+  width: 100%;
+}
+
+/* Deretan tombol: di HP bertumpuk selebar layar, di tablet berjajar */
 .deretan-tombol {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 12px;
-  margin-top: 24px;
 }
 
-.label {
-  display: inline-block;
-  margin: 0 0 12px;
-  padding: 2px 10px;
-  background: var(--hitam);
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.label-merah {
-  background: var(--merah);
-}
-
-.label-ungu {
-  background: var(--ungu);
-}
-
-/* Titik berkedip di depan tulisan LIVE */
-.label-live::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 8px;
-  border-radius: 50%;
-  background: #fff;
-  vertical-align: 1px;
-  animation: kedip 1s infinite;
-}
-
-@keyframes kedip {
-  50% {
-    opacity: 0.2;
+@media (min-width: 600px) {
+  .deretan-tombol {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
   }
 }
 
-/* Pengguna yang meminta animasi dikurangi tidak melihat kedipan */
-@media (prefers-reduced-motion: reduce) {
-  .label-live::before {
-    animation: none;
-  }
-}
 
-.tautan-panah {
-  display: inline-block;
-  margin-top: 16px;
-  font-weight: 700;
-}
+/* 6. Header dan menu ------------------------------------------ */
 
-
-/* 4. Header dan menu ------------------------------------------ */
-
+/* Header gelap di semua halaman, oranye di beranda */
 .kepala {
-  position: sticky; /* header tetap terlihat saat halaman digulir */
-  top: 0;
+  --latar-kepala: var(--aspal-900);
+  position: relative;
   z-index: 10;
-  background: var(--kertas);
-  border-bottom: 1px solid var(--garis);
+  background: var(--latar-kepala);
+  color: var(--putih);
+  --warna-fokus: var(--oranye);
 }
 
-.kepala .wadah {
+.halaman-beranda .kepala {
+  --latar-kepala: var(--oranye);
+  color: var(--aspal-900);
+  --warna-fokus: var(--aspal-900);
+}
+
+.kepala-isi {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 68px;
+  gap: 14px;
+  min-height: 64px;
 }
 
-.logo img {
-  width: auto;
-  height: 44px;
+/* Logo berupa teks: "TrackIQ" dan kotak kecil "ITS" */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--huruf-judul);
+  font-size: 30px;
+  line-height: 30px;
+  font-weight: 900;
+  text-decoration: none;
 }
 
+.logo span {
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--putih);
+  color: var(--aspal-900);
+  font-family: var(--huruf-teks);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.halaman-beranda .kepala .logo span {
+  background: var(--aspal-900);
+  color: var(--oranye);
+}
+
+.kepala .logo {
+  margin-right: auto;
+}
+
+.kepala-aksi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tautan-masuk {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.tautan-masuk:hover {
+  text-decoration: underline;
+}
+
+/* Tombol "Pesan unit" di header: oranye di header gelap, gelap di header oranye */
+.tombol-kepala {
+  background: var(--oranye);
+  border-color: var(--oranye);
+  color: var(--aspal-900);
+}
+
+.tombol-kepala:hover {
+  background: #ff7a4a;
+  border-color: #ff7a4a;
+}
+
+.halaman-beranda .tombol-kepala {
+  background: var(--aspal-900);
+  border-color: var(--aspal-900);
+  color: var(--putih);
+}
+
+.halaman-beranda .tombol-kepala:hover {
+  background: var(--aspal-700);
+  border-color: var(--aspal-700);
+}
+
+/* Tombol garis tiga (menu) di HP. Ikonnya berganti sesuai aria-expanded */
+/* Di HTML tombol ini ditulis sebelum menu, agar setelah menu dibuka
+   tombol Tab langsung masuk ke daftar menu. order: 3 memindahkannya
+   ke paling kanan header. */
 .tombol-menu {
-  min-height: 44px;
-  padding: 0 16px;
-  border: 2px solid var(--hitam);
-  background: transparent;
-  color: var(--hitam);
-  font: inherit;
-  font-weight: 700;
-  font-style: italic;
+  order: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 -10px;
+  padding: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
 }
 
-/* Di HP menu disembunyikan. menu.js menambah kelas "terbuka"
-   saat tombol Menu ditekan, lalu menu tampil di bawah header. */
+.tombol-menu .ikon-tutup,
+.tombol-menu[aria-expanded="true"] .ikon-buka {
+  display: none;
+}
+
+.tombol-menu[aria-expanded="true"] .ikon-tutup {
+  display: block;
+}
+
+/* Menu di HP: tersembunyi, tampil di bawah header saat kelas "terbuka" ada */
 .menu {
   display: none;
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
-  background: var(--kertas);
-  border-bottom: 1px solid var(--garis);
+  padding: 8px var(--tepi) 24px;
+  background: var(--latar-kepala);
+  border-top: 1px solid var(--warna-garis);
+}
+
+.halaman-beranda .menu {
+  border-top-color: rgba(29, 31, 35, 0.25);
 }
 
 .menu.terbuka {
   display: block;
 }
 
-.menu ul {
-  list-style: none;
-  margin: 0;
-  padding: 8px 16px 16px;
-}
-
 .menu a {
-  display: block;
-  padding: 12px;
-  color: var(--hitam);
-  font-weight: 700;
-  font-style: italic;
-  text-decoration: none;
-}
-
-.menu a:hover {
-  text-decoration: underline;
-}
-
-/* Halaman yang sedang dibuka */
-.menu a[aria-current="page"] {
-  background: var(--hitam);
-  color: #fff;
-}
-
-
-/* 5. Footer --------------------------------------------------- */
-
-.kaki {
-  padding: 48px 0 24px;
-  background: var(--hitam);
-  color: var(--abu);
-  font-size: 0.95rem;
-}
-
-.kaki-isi {
-  display: grid;
-  gap: 32px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-}
-
-.kaki img {
-  width: auto;
-  height: 64px;
-  margin-bottom: 12px;
-  filter: brightness(0) invert(1); /* logo hitam dijadikan putih */
-}
-
-.kaki h2 {
-  margin-bottom: 12px;
-  color: #fff;
-  font-size: 1.15rem;
-  font-stretch: 100%;
-}
-
-.kaki ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.kaki li {
-  margin-bottom: 6px;
-}
-
-.kaki a {
-  color: #fff;
-}
-
-.kaki-bawah {
-  margin: 32px 0 0;
-  padding-top: 16px;
-  border-top: 1px solid #3a3c42;
-  font-size: 0.85rem;
-}
-
-
-/* 6. Komponen umum -------------------------------------------- */
-
-.kartu {
-  padding: 24px;
-  border: 1px solid var(--garis);
-  background: #fff;
-}
-
-.kartu h3 {
-  margin-bottom: 8px;
-}
-
-.kartu ul:not(.daftar-polos) {
-  padding-left: 20px;
-}
-
-/* Kartu yang tombolnya selalu di bagian bawah */
-.kartu-aksi {
-  display: flex;
-  flex-direction: column;
-}
-
-.kartu-aksi .tombol {
-  align-self: flex-start;
-  margin-top: auto;
-}
-
-.judul-kecil {
-  font-size: 1.75rem;
-}
-
-.catatan {
-  color: var(--teks-pudar);
-  font-size: 0.95rem;
-}
-
-/* Pasangan judul dan angka, misalnya "Jarak / 85 m" */
-.angka {
-  display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
-  margin: 0;
-}
-
-.angka dt {
-  color: var(--teks-pudar);
-  font-size: 0.9rem;
-}
-
-.angka dd {
-  margin: 0;
-  color: var(--hitam);
-  font-size: 2rem;
-  font-style: italic;
-  font-weight: 800;
-  font-stretch: 75%;
-  line-height: 1.1;
-}
-
-.pesan {
-  margin: 0;
-  padding: 12px 16px;
-  border-left: 4px solid var(--hitam);
-  background: #fff;
-}
-
-.pesan-berhasil {
-  border-color: var(--hijau);
-  background: #e6f3ea;
-}
-
-.pesan-info {
-  border-color: var(--kuning);
-  background: #fff7d9;
-}
-
-
-/* 7. Beranda -------------------------------------------------- */
-
-.pembuka {
-  padding: 48px 0;
-}
-
-.pembuka .wadah {
-  display: grid;
-  gap: 32px;
-}
-
-.kartu-gelap {
-  padding: 28px;
-  background: var(--hitam);
-  color: var(--abu);
-}
-
-.kartu-gelap h2 {
-  color: #fff;
-  font-size: 2rem;
-}
-
-.kartu-gelap a {
-  color: #fff;
-}
-
-.sesi-terbaru li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid #3a3c42;
-}
-
-.sesi-terbaru a {
-  text-decoration: none;
-}
-
-.sesi-terbaru a b {
-  display: block;
-  color: #fff;
-  font-size: 1.25rem;
-  font-style: italic;
-  text-decoration: underline;
-}
-
-.sesi-terbaru span {
-  display: block;
-  font-size: 0.9rem;
-}
-
-.sesi-terbaru strong {
-  color: #fff;
-  font-size: 1.75rem;
-  font-style: italic;
-  font-stretch: 75%;
-  text-align: right;
-  white-space: nowrap;
-}
-
-/* Pita gelap berisi gambar jejak lintasan */
-.pita {
-  margin: 0;
-  padding: 24px 0 16px;
-  background: var(--hitam);
-}
-
-.pita img {
-  width: 100%;
-  height: auto;
-}
-
-.pita figcaption {
-  margin-top: 8px;
-  color: var(--abu);
-  font-size: 0.9rem;
-}
-
-/* Empat langkah cara kerja (T1 sampai T4) */
-.langkah {
-  display: grid;
-  gap: 24px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  list-style: none;
-  margin: 32px 0 0;
-  padding: 0;
-  border-top: 6px solid var(--hitam);
-}
-
-.langkah li {
-  padding-top: 20px;
-}
-
-.langkah b {
-  display: block;
-  color: var(--merah);
-  font-size: 2.5rem;
-  font-style: italic;
-  font-weight: 800;
-  font-stretch: 75%;
-  line-height: 1;
-}
-
-.langkah h3 {
-  margin: 8px 0;
-  font-size: 1.35rem;
-  font-stretch: 100%;
-}
-
-.kartu-rekor strong {
-  display: block;
-  margin: 4px 0;
-  color: var(--ungu);
-  font-size: 2.75rem;
-  font-style: italic;
-  font-weight: 800;
-  font-stretch: 75%;
-  line-height: 1.1;
-}
-
-
-/* 8. Live ----------------------------------------------------- */
-
-.live-atas {
-  padding: 32px 0 16px;
-}
-
-.live-isi {
-  display: grid;
-  gap: 16px;
-  padding-bottom: 56px;
-}
-
-.live-isi > div {
-  display: grid;
-  gap: 16px;
-  align-content: start;
-}
-
-.panel-kecepatan {
-  padding: 24px;
-  background: var(--hitam);
-  color: var(--abu);
-}
-
-.kecepatan {
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  margin: 0;
-  color: #fff;
-}
-
-.kecepatan b {
-  font-size: clamp(6rem, 30vw, 10rem);
-  font-style: italic;
-  font-weight: 800;
-  font-stretch: 62.5%;
-  line-height: 0.8;
-}
-
-.kecepatan span {
-  padding-bottom: 6px;
-  font-size: 1.6rem;
-  font-style: italic;
-  font-weight: 700;
-}
-
-.panel-kecepatan .angka {
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid #3a3c42;
-}
-
-.panel-kecepatan .angka dt {
-  color: var(--abu);
-}
-
-.panel-kecepatan .angka dd {
-  color: #fff;
-}
-
-/* Kotak status data: hijau = stabil, kuning = tertunda */
-.status {
-  padding: 16px 20px;
-  border-left: 6px solid var(--hijau);
-  background: #fff;
-}
-
-.status p {
-  margin: 0;
-}
-
-.status b {
-  display: block;
-  color: var(--hitam);
-  font-size: 1.3rem;
-  font-style: italic;
-}
-
-.status.tertunda {
-  border-color: var(--kuning);
-  background: #fff7d9;
-}
-
-.status.dijeda,
-.status.selesai,
-.status.menunggu {
-  border-color: var(--abu);
-}
-
-.deretan-tombol.kontrol {
-  margin-top: 0;
-}
-
-.peta {
-  width: 100%;
-  height: auto;
-  background: var(--panel);
-}
-
-.jejak {
-  fill: none;
-  stroke: var(--merah);
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.penanda {
-  fill: var(--hitam);
-}
-
-.teks-penanda {
-  fill: var(--hitam);
-  font-size: 22px;
-  font-style: italic;
-  font-weight: 700;
-}
-
-.titik-kendaraan {
-  fill: var(--merah);
-  stroke: #fff;
-  stroke-width: 3;
-}
-
-/* Garis kemajuan dari start ke 400 m */
-.progres {
-  height: 12px;
-  margin-top: 16px;
-  background: var(--garis);
-}
-
-.progres div {
-  width: 0;
-  height: 100%;
-  background: var(--merah);
-}
-
-.progres-label {
-  display: flex;
-  justify-content: space-between;
-  margin: 4px 0 0;
-  color: var(--teks-pudar);
-  font-size: 0.85rem;
-}
-
-/* Menara waktu: 60 ft, 100 m, 200 m, 400 m */
-.menara li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--garis);
-}
-
-.menara b {
-  color: var(--hitam);
-  font-size: 1.75rem;
-  font-style: italic;
-  font-stretch: 75%;
-}
-
-
-/* 9. Sesi dan rekor ------------------------------------------- */
-
-.tautan-kembali {
-  display: block;
-  width: fit-content; /* area klik selebar teksnya saja */
-  margin-bottom: 16px;
-  font-weight: 700;
-}
-
-.kartu-sesi .deretan-tombol {
-  margin-top: 20px;
-}
-
-.kartu-sesi .angka {
-  margin-top: 16px;
-}
-
-.kartu-hasil strong {
-  display: block;
-  margin: 4px 0 8px;
-  color: var(--hitam);
-  font-size: 2.5rem;
-  font-style: italic;
-  font-weight: 800;
-  font-stretch: 75%;
-  line-height: 1.1;
-}
-
-/* Nilai yang menjadi rekor lintasan ditulis ungu */
-.kartu-hasil.rekor strong {
-  color: var(--ungu);
-}
-
-.kartu-hasil .label {
-  margin: 0;
-}
-
-.pilih-banding {
-  display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  margin-bottom: 24px;
-}
-
-.unggul {
-  margin: 12px 0 0;
-  color: var(--hijau);
-  font-weight: 700;
-}
-
-.daftar-istilah {
-  margin: 0;
-}
-
-.daftar-istilah dt {
-  color: var(--hitam);
-  font-size: 1.5rem;
-  font-style: italic;
-  font-weight: 800;
-  font-stretch: 75%;
-}
-
-.daftar-istilah dd {
-  margin: 4px 0 0;
-}
-
-
-/* 10. Formulir (kontak dan masuk) ----------------------------- */
-
-.formulir {
-  display: grid;
-  gap: 20px;
-}
-
-.isian {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.isian label,
-.isian legend {
-  display: block;
-  margin-bottom: 6px;
-  padding: 0;
-  color: var(--hitam);
-  font-weight: 700;
-}
-
-.isian input,
-.isian select,
-.isian textarea {
-  width: 100%;
-  min-height: 48px;
-  padding: 10px 12px;
-  border: 2px solid var(--garis);
-  border-radius: 0;
-  background: #fff;
-  color: var(--hitam);
-  font: inherit;
-}
-
-.isian textarea {
-  min-height: 140px;
-  resize: vertical;
-}
-
-.isian input:focus,
-.isian select:focus,
-.isian textarea:focus {
-  border-color: var(--hitam);
-}
-
-/* Isian yang salah: tepi merah (aria-invalid diatur oleh JavaScript) */
-.isian [aria-invalid="true"] {
-  border-color: var(--merah-tua);
-}
-
-.pesan-error {
-  margin: 6px 0 0;
-  color: var(--merah-tua);
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-.pesan-error:empty {
-  display: none;
-}
-
-/* Pilihan WhatsApp atau Email */
-.pilihan {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
-}
-
-.isian .pilihan label {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
-  margin: 0;
-  font-weight: 400;
-}
-
-.isian .pilihan input {
-  width: 20px;
-  height: 20px;
-  min-height: 0;
-  margin: 0;
-  accent-color: var(--hitam);
-}
-
-.formulir .tombol {
-  justify-self: start;
-}
-
-/* Halaman kontak dan masuk: dua kolom di layar lebar */
-.dua-kolom {
-  display: grid;
-  gap: 32px;
-}
-
-.daftar-kontak li {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--garis);
-}
-
-.daftar-kontak b {
-  display: block;
-  color: var(--hitam);
-  font-size: 1.15rem;
-}
-
-.daftar-kontak .tombol {
-  margin-top: 8px;
-}
-
-.peta-lokasi {
-  margin-top: 24px;
-}
-
-.peta-lokasi iframe {
-  width: 100%;
-  height: 320px;
-  border: 1px solid var(--garis);
-}
-
-.daftar-peran li {
   padding: 12px 0;
-  border-bottom: 1px solid var(--garis);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  text-decoration: none;
 }
 
-.daftar-peran b {
-  display: block;
-  color: var(--hitam);
+.menu a:hover,
+.menu a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
+/* Titik di menu Live: hijau di header gelap, gelap di header oranye */
+.titik-live {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hijau-live);
+}
 
-/* 11. Layar lebar (mulai 900 px) ------------------------------ */
+.halaman-beranda .kepala .titik-live {
+  background: var(--aspal-900);
+}
 
-@media (min-width: 900px) {
-  .bagian {
-    padding: 80px 0;
+@media (min-width: 1024px) {
+  .kepala-isi {
+    gap: 24px;
+    min-height: 80px;
   }
 
-  /* Menu tampil berjajar, tombol Menu tidak diperlukan */
+  .kepala .logo {
+    margin-right: 0;
+  }
+
+  .kepala-aksi {
+    gap: 24px;
+  }
+
   .tombol-menu {
     display: none;
   }
 
+  /* Menu desktop: satu baris di tengah header */
   .menu {
     display: block;
     position: static;
+    margin: 0 auto;
+    padding: 0;
     background: none;
     border: 0;
   }
 
   .menu ul {
     display: flex;
-    gap: 2px;
-    padding: 0;
+    gap: 36px;
   }
 
   .menu a {
-    padding: 10px 12px;
+    padding: 0;
+    font-size: 15px;
+    line-height: 22px;
+  }
+}
+
+
+/* 7. Footer --------------------------------------------------- */
+
+/* Garis atas hanya terlihat bila bagian sebelumnya juga gelap (halaman Live) */
+.kaki {
+  padding: 48px 0 32px;
+  border-top: 1px solid var(--aspal-700);
+}
+
+.kaki-isi {
+  display: grid;
+  gap: 32px;
+}
+
+.kaki .logo {
+  margin-bottom: 12px;
+}
+
+.kaki p,
+.kaki li {
+  color: var(--redup-gelap);
+}
+
+.kaki-profil p {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.kaki h2 {
+  margin-bottom: 12px;
+  font-family: var(--huruf-teks);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.kaki ul {
+  display: grid;
+  gap: 8px;
+}
+
+/* Daftar halaman di HP dibagi dua kolom, diisi kolom demi kolom */
+.kaki-halaman ul {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+}
+
+.kaki a {
+  text-decoration: none;
+}
+
+.kaki a:hover {
+  color: var(--putih);
+  text-decoration: underline;
+}
+
+.kaki-bawah {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--aspal-600);
+}
+
+.kaki .kaki-bawah p {
+  font-size: 13px;
+  line-height: 22px;
+}
+
+@media (min-width: 1024px) {
+  .kaki {
+    padding: 80px 0 32px;
   }
 
-  /* Bentuk miring khas logo TrackIQ */
-  .menu a[aria-current="page"] {
-    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  /* Empat kolom dengan lebar sesuai Figma */
+  .kaki-isi {
+    grid-template-columns: 397fr 208fr 287fr 260fr;
+    gap: 0;
   }
 
-  /* Empat kartu sejajar (rekor di beranda) */
-  .grid-empat {
-    grid-template-columns: repeat(4, 1fr);
+  .kaki-profil p {
+    max-width: 340px;
+    font-size: 16px;
+    line-height: 26px;
   }
 
-  .pembuka {
-    padding: 72px 0;
+  .kaki ul {
+    gap: 12px;
   }
 
-  .pembuka .wadah {
-    grid-template-columns: 1.4fr 1fr;
+  .kaki-halaman ul {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+
+  .kaki-bawah {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 56px;
+    padding-top: 56px;
+  }
+}
+
+
+/* 8. Komponen bersama ----------------------------------------- */
+
+/* Judul halaman (halaman selain beranda) */
+.judul-halaman {
+  padding: 32px 0 40px;
+}
+
+.judul-halaman .wadah {
+  display: grid;
+  gap: 16px;
+}
+
+.judul-halaman.latar-beton .pengantar {
+  color: var(--aspal-900);
+}
+
+.judul-halaman .pengantar + .catatan {
+  margin-top: 12px;
+}
+
+@media (min-width: 1024px) {
+  .judul-halaman {
+    padding: 64px 0;
+  }
+
+  /* Judul di kiri, pengantar di kolom kanan selebar 440 px */
+  .judul-halaman .wadah {
+    grid-template-columns: 1fr 440px;
     align-items: center;
+    column-gap: 48px;
+  }
+}
+
+/* Bagian yang menyambung judul halaman: jarak atasnya lebih kecil */
+.bagian-sambung {
+  padding-top: 24px;
+}
+
+@media (min-width: 1024px) {
+  .bagian-sambung {
+    padding-top: 48px;
+  }
+}
+
+/* Label "Live" dengan titik hijau */
+.label-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.label-live .titik-live {
+  width: 10px;
+  height: 10px;
+}
+
+/* Pil: label kecil dengan sudut bulat penuh */
+.pil {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--aspal-900);
+  color: var(--putih);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.pil-redup {
+  background: var(--aspal-700);
+  color: var(--redup-gelap);
+}
+
+/* Lencana oranye, misalnya "Sesi #09". Di daftar sesi lencana ini
+   juga menjadi judul (h2), jadi huruf judulnya dikembalikan ke huruf teks. */
+.lencana {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: var(--oranye);
+  color: var(--aspal-900);
+  font-family: var(--huruf-teks);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  text-transform: none;
+}
+
+/* Daftar dengan kotak kecil berwarna aksen di depan setiap baris */
+.daftar-kotak {
+  display: grid;
+  gap: 10px;
+}
+
+.daftar-kotak li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.daftar-kotak li::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--warna-aksen);
+}
+
+/* Harga: "Rp" kecil, angka besar, lalu satuan */
+.harga {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6px;
+}
+
+.harga-rp {
+  font-weight: 600;
+}
+
+.harga-satuan {
+  color: var(--warna-redup);
+}
+
+/* Struk: kartu putih bergerigi atas dan bawah, untuk hasil sesi dan rekor */
+.struk {
+  position: relative;
+  margin: 14px 0;
+  padding: 24px 20px;
+  background: var(--marka);
+  color: var(--aspal-900);
+}
+
+/* Gerigi: gambar segitiga kecil yang diulang ke samping */
+.struk::before,
+.struk::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: url("../img/gerigi.svg") repeat-x left top / 22px 14px;
+}
+
+.struk::before {
+  top: -14px;
+}
+
+/* Gerigi bawah adalah gerigi atas yang dibalik */
+.struk::after {
+  bottom: -14px;
+  transform: scaleY(-1);
+}
+
+.struk-kepala {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.struk-merek {
+  font-family: var(--huruf-judul);
+  font-size: 30px;
+  line-height: 30px;
+  font-weight: 900;
+}
+
+.struk-info {
+  margin-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px dashed var(--beton-300);
+}
+
+.struk-info b {
+  display: block;
+  font-weight: 600;
+}
+
+/* Satu baris struk: nama ukuran di kiri, angka di kanan */
+.struk-baris {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--beton-300);
+}
+
+.struk-baris h3,
+.struk-baris dt {
+  font-family: var(--huruf-teks);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.struk-baris .catatan {
+  display: block;
+  font-weight: 400;
+}
+
+.struk-nilai {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.struk-satuan {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--redup-terang);
+}
+
+.struk-baris .catatan a {
+  color: var(--aspal-900);
+}
+
+.struk-catatan {
+  margin-top: 16px;
+}
+
+@media (min-width: 1024px) {
+  .struk {
+    padding: 32px;
   }
 
-  .kartu-gelap {
-    padding-right: 56px;
-    clip-path: polygon(0 0, 100% 0, calc(100% - 32px) 100%, 0 100%);
+  .struk-baris {
+    padding: 20px 0;
+  }
+}
+
+/* Pesan hasil (formulir) */
+.pesan-berhasil {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-left: 4px solid var(--aspal-900);
+  background: var(--marka);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+
+/* 9. Beranda -------------------------------------------------- */
+
+/* Hero oranye: judul besar, kartu Live, dan penggaris 0–400 m */
+.hero {
+  padding: 24px 0 40px;
+}
+
+.hero h1 {
+  font-size: 52px;    /* Display/Hero versi HP */
+  line-height: 48px;
+}
+
+.hero-teks .pengantar {
+  margin: 20px 0 24px;
+}
+
+.hero .kartu-live {
+  margin-top: 32px;
+}
+
+/* Jejak lintasan samar di belakang hero, hanya di desktop */
+.jejak-hero {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding: 48px 0 32px;
   }
 
-  .live-isi {
-    grid-template-columns: 1fr 1fr;
+  .hero h1 {
+    font-size: 112px;
+    line-height: 100px;
   }
 
-  .dua-kolom {
-    grid-template-columns: 1fr 1fr;
+  .hero-teks .pengantar {
+    max-width: 560px;
+    margin: 40px 0 36px;
+  }
+
+  /* Dua kolom: teks di kiri, kartu Live selebar 424 px di kanan */
+  .hero-isi {
+    display: grid;
+    grid-template-columns: 1fr 424px;
+    gap: 48px;
     align-items: start;
+  }
+
+  .hero .kartu-live {
+    position: relative;   /* agar kartu berada di atas jejak lintasan */
+    margin-top: 0;
+  }
+
+  .jejak-hero {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: -88px;
+  }
+}
+
+/* Kartu Live: contoh tampilan halaman Live */
+.kartu-live {
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--aspal-900);
+  color: var(--putih);
+  --warna-fokus: var(--oranye);
+}
+
+.kartu-live-atas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.kartu-live-kecepatan {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;   /* angka sama lebar agar tidak bergoyang */
+}
+
+.kartu-live-kecepatan b {
+  font-family: var(--huruf-judul);
+  font-size: 154px;   /* Numeral/XXL versi HP */
+  line-height: 136px;
+  font-weight: 900;
+}
+
+.kartu-live-kecepatan span {
+  margin-bottom: 8px;
+  color: var(--redup-gelap);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Grafik kecepatan dengan label 60 ft di atasnya */
+.grafik {
+  position: relative;
+  margin-top: 8px;
+}
+
+.grafik img,
+.grafik svg {
+  width: 100%;
+  height: auto;
+}
+
+.grafik-label {
+  position: absolute;
+  left: 33%;
+  bottom: 10%;
+  color: var(--redup-gelap);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* Tiga angka kecil di bawah grafik, dipisah garis tegak */
+.statistik {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.statistik div {
+  padding-left: 12px;
+  border-left: 1px solid var(--aspal-600);
+}
+
+.statistik div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.statistik dt {
+  color: var(--redup-gelap);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.statistik dd {
+  color: var(--redup-gelap);
+  font-size: 12px;
+}
+
+.statistik b {
+  font-family: var(--huruf-judul);
+  font-size: 34px;
+  line-height: 36px;
+  font-weight: 800;
+  color: var(--putih);
+}
+
+@media (min-width: 1024px) {
+  .kartu-live {
+    padding: 24px;
+    border-radius: 24px;
+  }
+
+  .kartu-live-kecepatan {
+    margin-top: 14px;
+  }
+
+  .kartu-live-kecepatan b {
+    font-size: 200px;
+    line-height: 176px;
+  }
+
+  .grafik {
+    margin-top: 26px;
+  }
+
+  .statistik {
+    margin-top: 14px;
+  }
+
+  .kartu-live-kecepatan span {
+    font-size: 16px;
+  }
+
+  .grafik-label {
+    font-size: 13px;
+  }
+
+  .statistik div {
+    padding-left: 16px;
+  }
+
+  .statistik dt {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .statistik dd {
+    font-size: 15px;
+  }
+
+  .statistik b {
+    font-size: 44px;
+    line-height: 44px;
+  }
+}
+
+/* Penggaris 0–400 m (hiasan). Lebarnya mewakili 400 m,
+   jadi 10 m = 2,5% dan 50 m = 12,5% dari lebar penggaris.
+   Kendaraan di contoh ini ada di 85 m = 21,25%. */
+.penggaris {
+  position: relative;
+  max-width: 1010px;
+  margin-top: 40px;
+}
+
+/* Jalur: putih dari start sampai posisi kendaraan, sisanya gelap */
+.penggaris-jalur {
+  height: 4px;
+  background: linear-gradient(90deg, var(--putih) 21.25%, var(--aspal-900) 21.25%);
+}
+
+/* Bulatan penanda posisi kendaraan */
+.penggaris-jalur::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 21.25%;
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--aspal-900);
+  border-radius: 50%;
+  background: var(--putih);
+  transform: translate(-50%, -50%);
+}
+
+/* Tanda skala dibuat dari gradien yang diulang:
+   pendek tiap 10 m, panjang tiap 50 m, ditambah tanda 400 m dan 60 ft */
+.penggaris-tanda {
+  height: 26px;
+  background:
+    linear-gradient(var(--aspal-900) 0 0) 4.57% 0 / 2px 26px no-repeat,
+    linear-gradient(var(--aspal-900) 0 0) 100% 0 / 2px 16px no-repeat,
+    repeating-linear-gradient(90deg, var(--aspal-900) 0 2px, transparent 0 12.5%) 0 0 / 100% 16px no-repeat,
+    repeating-linear-gradient(90deg, var(--aspal-900) 0 2px, transparent 0 2.5%) 0 0 / 100% 10px no-repeat;
+}
+
+.penggaris-label {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+/* Gelembung "85 m" dan label "60 ft" hanya tampil di desktop */
+.penggaris-gelembung,
+.penggaris-60ft {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .penggaris {
+    margin-top: 48px;
+  }
+
+  .penggaris-gelembung {
+    display: block;
+    position: absolute;
+    bottom: calc(100% + 18px);
+    left: 21.25%;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--putih);
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 500;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .penggaris-60ft {
+    display: block;
+    position: absolute;
+    left: 4.57%;
+    transform: translateX(-50%);
+  }
+
+  .penggaris-label {
+    margin-top: 10px;
+  }
+}
+
+/* Alur "Dari sensor ke layar HP": empat langkah bergaris oranye */
+.alur {
+  display: grid;
+}
+
+.alur li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  column-gap: 16px;
+  padding-bottom: 48px;
+}
+
+.alur li:last-child {
+  padding-bottom: 0;
+}
+
+/* Garis oranye yang menyambung kotak ikon ke langkah berikutnya */
+.alur li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 72px;
+  bottom: 0;
+  left: 35px;
+  width: 2px;
+  background: var(--oranye);
+}
+
+.alur-ikon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  background: var(--aspal-700);
+}
+
+.alur-ikon img {
+  width: 40px;
+  height: 40px;
+}
+
+.alur p {
+  margin-top: 8px;
+  color: var(--warna-redup);
+}
+
+@media (min-width: 1024px) {
+  .alur {
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 72px;
+  }
+
+  .alur li {
+    display: block;
+    padding: 0 32px 0 0;
+  }
+
+  /* Di desktop garisnya mendatar, dari kotak ikon ke kolom berikutnya */
+  .alur li:not(:last-child)::after {
+    top: 47px;
+    bottom: auto;
+    left: 96px;
+    right: 0;
+    width: auto;
+    height: 2px;
+  }
+
+  .alur-ikon {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 24px;
+  }
+
+  .alur-ikon img {
+    width: 56px;
+    height: 56px;
+  }
+
+  .alur p {
+    max-width: 232px;
+  }
+}
+
+/* "Yang direkam tiap run": nama data dan grafik kecilnya */
+.rekam {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--aspal-600);
+}
+
+.rekam-daftar {
+  margin-top: 8px;
+}
+
+.rekam-daftar li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--aspal-600);
+}
+
+.rekam-daftar li:last-child {
+  border-bottom: 0;
+}
+
+.rekam-daftar h4 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.rekam-daftar p {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--warna-redup);
+}
+
+.rekam-daftar img {
+  flex: none;
+  width: 128px;
+  height: auto;
+}
+
+@media (min-width: 1024px) {
+  .rekam {
+    margin-top: 72px;
+  }
+
+  .rekam-daftar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin-top: 24px;
+  }
+
+  .rekam-daftar li {
+    display: block;
+    padding: 0 24px;
+    border-bottom: 0;
+    border-left: 1px solid var(--aspal-600);
+  }
+
+  .rekam-daftar li:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .rekam-daftar p {
+    margin-top: 6px;
+  }
+
+  .rekam-daftar img {
+    width: 100%;
+    max-width: 180px;
+    margin-top: 16px;
+  }
+}
+
+/* Rekor di beranda: teks, struk, dan peta jejak GPS */
+.rekor-beranda {
+  display: grid;
+  gap: 40px;
+}
+
+.rekor-teks .pengantar {
+  margin: 16px 0 24px;
+}
+
+@media (min-width: 1024px) {
+  /* Struk di kolom kanan, memanjang setinggi dua baris */
+  .rekor-beranda {
+    grid-template-columns: 580fr 440fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "teks struk"
+      "peta struk";
+    column-gap: 132px;
+    row-gap: 48px;
+  }
+
+  .rekor-teks {
+    grid-area: teks;
+  }
+
+  .rekor-beranda .struk {
+    grid-area: struk;
+    margin: 0;
+  }
+
+  .rekor-beranda .peta-rekor {
+    grid-area: peta;
+    align-self: start;
+  }
+
+  .rekor-teks h2 {
+    max-width: 460px;
+  }
+
+  .rekor-teks .pengantar {
+    margin: 32px 0 32px;
+  }
+}
+
+/* Peta kecil jejak GPS dengan label jarak (posisi label dalam persen) */
+.peta-rekor figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.peta-gambar {
+  position: relative;
+  background: var(--aspal-900);
+  color: var(--redup-gelap);
+}
+
+.peta-gambar img {
+  width: 100%;
+  height: auto;
+}
+
+.peta-label {
+  position: absolute;
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+@media (min-width: 600px) {
+  .peta-label {
+    font-size: 13px;
+    line-height: 18px;
+  }
+}
+
+/* Dua cara pakai: kartu penonton (oranye) dan anggota tim (abu tua) */
+.cara-pakai {
+  display: grid;
+  gap: 24px;
+}
+
+.kartu-pakai {
+  padding: 24px;
+}
+
+.kartu-pakai .pengantar {
+  margin: 12px 0 20px;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.kartu-pakai .daftar-kotak {
+  margin-bottom: 28px;
+}
+
+.kartu-tim {
+  background: var(--aspal-700);
+  --warna-redup: var(--redup-gelap);
+}
+
+/* Kartu Live kecil di kartu penonton, hanya di desktop */
+.kartu-live-mini {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .cara-pakai {
+    grid-template-columns: 672fr 456fr;
+    align-items: start;
+  }
+
+  .kartu-pakai {
+    padding: 40px;
+  }
+
+  .kartu-pakai h3 {
+    font-size: 44px;
+    line-height: 44px;
+  }
+
+  .kartu-pakai .pengantar {
+    margin: 16px 0 24px;
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .kartu-penonton {
+    display: grid;
+    grid-template-columns: 1fr 254px;
+    gap: 32px;
+  }
+
+  /* Kartu Live yang sama dengan hero, diperkecil menjadi 60% */
+  .kartu-live-mini {
+    display: block;
+    zoom: 0.6;
+    align-self: end;
+  }
+}
+
+/* Kartu produk: gambar ilustrasi di atas, isi di bawah */
+.daftar-produk {
+  display: grid;
+  gap: 24px;
+}
+
+.kartu-produk {
+  display: flex;
+  flex-direction: column;
+  background: var(--marka);
+}
+
+.kartu-produk.latar-oranye {
+  background: var(--oranye);
+}
+
+.kartu-produk-gambar {
+  background: var(--aspal-800);
+}
+
+.kartu-produk-gambar img {
+  width: 100%;
+  height: auto;
+}
+
+.kartu-produk-isi {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 24px;
+}
+
+.kartu-produk-isi .pil {
+  align-self: flex-start;
+  margin-bottom: 12px;
+}
+
+.kartu-produk-isi > p:not(.harga) {
+  margin-top: 12px;
+  color: var(--warna-redup);
+}
+
+.kartu-produk .harga {
+  margin-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--warna-garis);
+}
+
+.kartu-produk .daftar-kotak {
+  gap: 12px;
+  margin: 20px 0 28px;
+}
+
+/* Tombol selalu di dasar kartu, walau isi kartu tidak sama panjang */
+.kartu-produk .tombol {
+  margin-top: auto;
+}
+
+@media (min-width: 1024px) {
+  .daftar-produk {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .kartu-produk-isi {
+    padding: 28px;
+  }
+
+  .kartu-produk .daftar-kotak {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .kartu-produk .daftar-kotak li::before {
+    top: 7px;
+  }
+}
+
+/* Tombol tambahan di bawah daftar (misalnya "Lihat semua produk" di HP) */
+.tombol-bawah {
+  margin-top: 24px;
+}
+
+/* Ajakan oranye "Tanya dulu sebelum memesan" */
+.ajakan {
+  display: grid;
+  gap: 32px;
+}
+
+.ajakan h2,
+.ajakan .pengantar {
+  max-width: 480px;
+}
+
+.ajakan .pengantar {
+  margin-top: 16px;
+}
+
+.ajakan-kontak dl {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.ajakan-kontak dt {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.ajakan-kontak dd a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ajakan-kontak dd a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 1024px) {
+  .ajakan {
+    grid-template-columns: 1fr 360px;
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+
+/* 10. Produk -------------------------------------------------- */
+
+/* Produk unggulan: ilustrasi di kiri, keterangan oranye di kanan */
+.produk-unggulan {
+  display: grid;
+}
+
+.produk-unggulan-gambar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  background: var(--aspal-800);
+  --warna-redup: var(--redup-gelap);
+}
+
+.produk-unggulan-gambar img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+
+.produk-unggulan-isi {
+  padding: 24px;
+}
+
+.produk-unggulan-isi .pil {
+  margin-bottom: 16px;
+}
+
+.produk-unggulan h2,
+.daftar-produk-dua h2 {
+  font-size: 40px;    /* Display/L M */
+  line-height: 40px;
+}
+
+.produk-unggulan-isi .pengantar {
+  margin: 16px 0 20px;
+}
+
+.produk-unggulan .harga {
+  margin: 24px 0;
+}
+
+@media (min-width: 1024px) {
+  .produk-unggulan {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .produk-unggulan-gambar {
+    padding: 48px;
+  }
+
+  .produk-unggulan-isi {
+    padding: 48px;
+  }
+
+  .produk-unggulan .harga {
+    margin: 16px 0 24px;
+  }
+}
+
+/* Dua kartu produk lain */
+.daftar-produk-dua {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.daftar-produk-dua .kartu-produk-isi > p:not(.harga) {
+  font-size: 16px;
+  line-height: 26px;
+}
+
+@media (min-width: 1024px) {
+  .daftar-produk-dua {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .daftar-produk-dua .kartu-produk-gambar {
+    display: grid;
+    place-items: center;
+    height: 240px;
+  }
+
+  .daftar-produk-dua .kartu-produk-gambar img {
+    max-width: 420px;
+  }
+
+  .daftar-produk-dua .kartu-produk-isi {
+    padding: 32px;
+  }
+
+  .daftar-produk-dua .kartu-produk-isi > p:not(.harga) {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .daftar-produk-dua .daftar-kotak {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .daftar-produk-dua .daftar-kotak li::before {
+    top: 9px;
+  }
+}
+
+/* Tabel perbandingan (dipakai di halaman Produk dan Rekor) */
+.tabel-gulir {
+  overflow-x: auto;   /* bila tabel lebih lebar dari layar, tabel bisa digeser */
+}
+
+.tabel-banding {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.tabel-banding th,
+.tabel-banding td {
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--aspal-600);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tabel-banding thead th {
+  white-space: nowrap;
+  padding-top: 20px;
+  border-top: 1px solid var(--aspal-600);
+  border-bottom: 0;
+  font-weight: 500;
+  vertical-align: bottom;
+}
+
+.tabel-banding thead td {
+  border-bottom: 0;
+}
+
+.tabel-banding th[scope="row"] {
+  font-weight: 400;
+}
+
+/* Keterangan kecil di bawah nama baris, misalnya "Sesi #09 unggul 0,39 s" */
+.tabel-banding th .catatan {
+  display: block;
+  margin-top: 2px;
+}
+
+.tabel-banding td img {
+  width: 24px;
+  height: 24px;
+}
+
+/* Kolom unggulan disorot: latar lebih terang dan garis oranye di atas */
+.tabel-banding .kolom-sorot {
+  background: var(--aspal-800);
+}
+
+.tabel-banding thead .kolom-sorot {
+  border-top: 4px solid var(--oranye);
+}
+
+.tabel-banding td.angka-tabel {
+  font-weight: 600;
+}
+
+.tabel-nama {
+  display: block;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.tabel-harga {
+  display: block;
+  margin-top: 4px;
+  color: var(--redup-gelap);
+  font-size: 14px;
+}
+
+.tabel-harga b {
+  color: var(--putih);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Di HP nama kolom dan baris memakai teks pendek, harga dan tombol disembunyikan */
+.teks-panjang,
+.tabel-harga,
+.baris-aksi {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  /* Lebar kolom tetap: kolom pertama 1/3, tiga kolom unit sama lebar */
+  .tabel-banding {
+    table-layout: fixed;
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .tabel-banding thead td {
+    width: 33.33%;
+  }
+
+  .tabel-banding th,
+  .tabel-banding td {
+    padding: 18px 16px;
+  }
+
+  .tabel-banding thead th {
+    padding-top: 24px;
+  }
+
+  .tabel-nama {
+    font-family: var(--huruf-judul);
+    font-size: 32px;
+    line-height: 34px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .teks-pendek {
+    display: none;
+  }
+
+  .teks-panjang,
+  .tabel-harga {
+    display: block;
+  }
+
+  .baris-aksi {
+    display: table-row;
+  }
+
+  .baris-aksi td {
+    border-bottom: 0;
+  }
+}
+
+.catatan-tabel {
+  margin-top: 32px;
+}
+
+/* Cara memesan: tiga langkah bernomor */
+.langkah-pesan {
+  display: grid;
+  gap: 32px;
+}
+
+.langkah-pesan li {
+  padding-top: 16px;
+  border-top: 2px solid var(--aspal-900);
+}
+
+.langkah-nomor {
+  display: block;
+  color: var(--oranye-tua);
+  font-family: var(--huruf-judul);
+  font-size: 64px;
+  line-height: 60px;
+  font-weight: 900;
+}
+
+.langkah-pesan h3 {
+  margin: 12px 0 8px;
+}
+
+.langkah-pesan p {
+  color: var(--warna-redup);
+}
+
+@media (min-width: 1024px) {
+  .langkah-pesan {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+
+/* 11. Formulir dan halaman Pesan unit ------------------------- */
+
+/* Kepala halaman Pesan: gelap, dengan panel ilustrasi di kanan (desktop) */
+.judul-pesan {
+  position: relative;
+}
+
+.judul-pesan .pengantar {
+  max-width: 500px;
+}
+
+.ilustrasi-pesan {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .judul-pesan {
+    padding: 48px 0 64px;
+  }
+
+  .judul-pesan .wadah {
+    display: block;
+  }
+
+  .judul-pesan .pengantar {
+    margin-top: 24px;
+  }
+
+  /* Panel ditempel di sisi kanan, setinggi kepala halaman */
+  .ilustrasi-pesan {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 34.375%;   /* 440 px dari 1280 px di Figma */
+    padding: 24px;
+    background: var(--aspal-800);
+    --warna-redup: var(--redup-gelap);
+  }
+
+  .ilustrasi-pesan img {
+    width: 100%;
+    max-width: 405px;
+    height: auto;
+  }
+}
+
+/* Susunan halaman Pesan.
+   HP: isian, ringkasan, tombol kirim, lalu kotak bantuan.
+   Desktop: isian dan tombol kirim di kiri, ringkasan dan bantuan di kanan. */
+.tata-pesan {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 1024px) {
+  .tata-pesan {
+    grid-template-columns: 680fr 424fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "isian ringkasan"
+      "isian bantuan"
+      "kirim .";
+    column-gap: 48px;
+    row-gap: 24px;
+  }
+
+  .isian-pesan {
+    grid-area: isian;
+  }
+
+  .ringkasan-pesan {
+    grid-area: ringkasan;
+  }
+
+  .bantuan-pesan {
+    grid-area: bantuan;
+    align-self: start;
+  }
+
+  .kirim-pesan {
+    grid-area: kirim;
+    margin-top: 24px;
+  }
+}
+
+.isian-pesan {
+  display: grid;
+  gap: 48px;
+}
+
+/* Bagian formulir lebih dekat ke kepala halaman */
+.bagian-pesan {
+  padding-top: 32px;
+}
+
+@media (min-width: 1024px) {
+  .bagian-pesan {
+    padding-top: 64px;
+  }
+}
+
+.isian-pesan fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.isian-pesan legend {
+  padding: 0;
+}
+
+/* Judul tiap kelompok isian: "Pilih unit", "Jumlah", "Data pemesan" */
+.judul-isian {
+  margin-bottom: 16px;
+  font-size: 32px;
+  line-height: 34px;
+  font-weight: 700;
+}
+
+/* Ringkasan kesalahan di atas formulir */
+.ringkasan-galat {
+  padding: 20px 20px 20px 24px;
+  border-left: 4px solid var(--merah);
+  background: var(--merah-muda);
+  color: var(--merah);
+  --warna-fokus: var(--merah);
+}
+
+.ringkasan-galat h2 {
+  font-family: var(--huruf-teks);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.ringkasan-galat ul {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* Kartu pilihan unit (radio). Kartu yang dipilih menjadi oranye. */
+.pilihan-unit {
+  display: grid;
+  gap: 12px;
+}
+
+.pilihan-unit label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: center;
+  padding: 16px 20px;
+  border: 2px solid var(--redup-terang);
+  border-radius: 6px;
+  background: var(--marka);
+  cursor: pointer;
+}
+
+/* :has() memeriksa apakah radio di dalam kartu sedang dipilih */
+.pilihan-unit label:has(input:checked) {
+  border: 3px solid var(--aspal-900);
+  background: var(--oranye);
+  --warna-redup: var(--aspal-900);
+}
+
+.pilihan-unit label:has(input:focus-visible) {
+  outline: 3px solid var(--aspal-900);
+  outline-offset: 3px;
+}
+
+/* Lingkaran radio buatan sendiri */
+.pilihan-unit input {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid var(--aspal-900);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.pilihan-unit input:checked {
+  background: radial-gradient(var(--aspal-900) 0 5px, transparent 6px);
+}
+
+.pilihan-unit input:focus-visible {
+  outline: none;   /* garis fokus dipindah ke kartunya (aturan di atas) */
+}
+
+.pilihan-nama {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+}
+
+.pilihan-unit .harga {
+  grid-column: 2;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+@media (min-width: 1024px) {
+  .pilihan-unit {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .pilihan-unit label {
+    grid-template-columns: 1fr;
+    align-content: start;
+    min-height: 208px;
+    padding: 20px;
+  }
+
+  .pilihan-nama {
+    margin-top: 12px;
+  }
+
+  .pilihan-unit .harga {
+    grid-column: 1;
+    margin-top: auto;
+    padding-top: 40px;
+  }
+
+  /* Di desktop "per unit" turun ke baris berikutnya */
+  .pilihan-unit .harga-satuan {
+    flex-basis: 100%;
+  }
+}
+
+/* Pengatur jumlah: tombol kurang, angka, tombol tambah */
+.atur-jumlah {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.pengatur {
+  display: flex;
+  border: 2px solid var(--redup-terang);
+  border-radius: 6px;
+  background: var(--marka);
+}
+
+.pengatur button {
+  width: 52px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pengatur button:hover {
+  background: var(--beton-100);
+}
+
+.pengatur input {
+  width: 74px;
+  border: 0;
+  border-right: 2px solid var(--redup-terang);
+  border-left: 2px solid var(--redup-terang);
+  background: none;
+  text-align: center;
+  font-family: var(--huruf-judul);
+  font-size: 32px;
+  font-weight: 800;
+  appearance: textfield;   /* sembunyikan panah bawaan input angka */
+}
+
+.pengatur input::-webkit-inner-spin-button,
+.pengatur input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+/* Isian formulir: label, kotak isian, dan pesan error di bawahnya */
+.isian {
+  display: grid;
+  gap: 8px;
+}
+
+.isian-grup {
+  display: grid;
+  gap: 20px;
+}
+
+.isian label,
+.isian legend {
+  padding: 0;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.opsional {
+  margin-left: 6px;
+  color: var(--redup-terang);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.isian input,
+.isian select,
+.isian textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
+  border: 1.5px solid var(--redup-terang);
+  border-radius: 6px;
+  background: var(--marka);
+  color: var(--aspal-900);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.isian textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.isian ::placeholder {
+  color: var(--redup-terang);
+  opacity: 1;
+}
+
+/* Isian yang salah: tepi merah (aria-invalid diatur oleh JavaScript) */
+.isian [aria-invalid="true"] {
+  border: 2px solid var(--merah);
+}
+
+.pesan-error {
+  display: flex;
+  gap: 8px;
+  color: var(--merah);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.pesan-error::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  background: url("../img/ikon-kesalahan.svg") no-repeat center / contain;
+}
+
+/* Pesan error yang kosong tidak ditampilkan */
+.pesan-error:empty {
+  display: none;
+}
+
+/* Dua isian berdampingan (Email dan Tim atau instansi) mulai layar tablet */
+.isian-dua {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 600px) {
+  .isian-dua {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Tombol kirim dan catatannya */
+.kirim-pesan .catatan {
+  margin-top: 16px;
+}
+
+/* Ringkasan pesan: kartu gelap berisi unit, jumlah, dan total */
+.ringkasan-pesan {
+  padding: 24px;
+}
+
+.ringkasan-pesan h2,
+.bantuan-pesan h2 {
+  font-size: 32px;
+  line-height: 34px;
+  font-weight: 700;
+}
+
+.ringkasan-baris {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.ringkasan-baris .harga {
+  justify-content: flex-end;
+}
+
+.ringkasan-unit b {
+  display: block;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+}
+
+.ringkasan-baris .harga-rp {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--redup-gelap);
+}
+
+.ringkasan-jumlah {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--aspal-600);
+  color: var(--redup-gelap);
+}
+
+.ringkasan-jumlah b {
+  color: var(--putih);
+  font-weight: 600;
+}
+
+.ringkasan-total {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--aspal-600);
+}
+
+.ringkasan-total .harga {
+  margin: 4px 0 8px;
+  color: var(--oranye);
+}
+
+.ringkasan-total .harga-rp {
+  font-size: 16px;
+}
+
+.setelah-kirim {
+  margin-top: 24px;
+}
+
+.setelah-kirim h3 {
+  font-family: var(--huruf-teks);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.setelah-kirim ol {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.setelah-kirim li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  color: var(--redup-gelap);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.setelah-kirim li b {
+  color: var(--oranye);
+  font-family: var(--huruf-judul);
+  font-size: 32px;
+  line-height: 32px;
+  font-weight: 800;
+}
+
+/* Kotak bantuan oranye "Belum yakin pilih yang mana?" */
+.bantuan-pesan {
+  padding: 24px;
+}
+
+.bantuan-pesan p {
+  margin: 12px 0 24px;
+}
+
+@media (min-width: 1024px) {
+  .ringkasan-pesan,
+  .bantuan-pesan {
+    padding: 32px;
+  }
+
+  .ringkasan-total .harga-rp {
+    font-size: 16px;
+  }
+}
+
+/* Lokasi: peta jejak lintasan dan daftar kontak */
+.lokasi {
+  display: grid;
+  gap: 32px;
+}
+
+.peta-lokasi {
+  position: relative;
+  background: var(--beton-100);
+  color: var(--aspal-600);
+}
+
+.peta-lokasi img {
+  width: 100%;
+  height: auto;
+}
+
+.penanda-lokasi {
+  position: absolute;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: var(--aspal-900);
+  color: var(--putih);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.keterangan-peta {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: var(--marka);
+  color: var(--aspal-900);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+/* Daftar kontak: nama di kiri, isi di kanan */
+.daftar-kontak div {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--beton-300);
+}
+
+.daftar-kontak div:last-child {
+  border-bottom: 0;
+}
+
+.daftar-kontak dt {
+  color: var(--redup-terang);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.daftar-kontak dd {
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.daftar-kontak dd a {
+  text-decoration: none;
+}
+
+.daftar-kontak dd a:hover {
+  text-decoration: underline;
+}
+
+.daftar-kontak dd .catatan {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+@media (min-width: 600px) {
+  .penanda-lokasi,
+  .keterangan-peta {
+    font-size: 13px;
+  }
+
+  .keterangan-peta {
+    left: 16px;
+    bottom: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Peta di kiri setinggi dua baris, judul dan daftar di kanan */
+  .lokasi {
+    grid-template-columns: 640fr 448fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "peta judul"
+      "peta daftar";
+    column-gap: 64px;
+    row-gap: 40px;
+  }
+
+  .lokasi h2 {
+    grid-area: judul;
+  }
+
+  .peta-lokasi {
+    grid-area: peta;
+    align-self: start;
+  }
+
+  .daftar-kontak {
+    grid-area: daftar;
+  }
+
+  .daftar-kontak div {
+    grid-template-columns: 116px 1fr;
+    padding: 18px 0;
+  }
+}
+
+
+/* 12. Live ---------------------------------------------------- */
+
+.tata-live {
+  display: grid;
+  gap: 24px;
+  padding-bottom: 56px;
+}
+
+.kolom-live {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+/* Di halaman Live, kartu Live sedikit lebih terang dari latar halaman */
+.tata-live .kartu-live {
+  background: var(--aspal-800);
+}
+
+/* Panel gelap untuk peta, menara waktu, dan pilihan sesi */
+.panel {
+  padding: 20px;
+  background: var(--aspal-800);
+}
+
+.panel h2 {
+  margin-bottom: 16px;
+  font-family: var(--huruf-teks);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+/* Grafik kecepatan di halaman Live digambar oleh live.js */
+.grafik-live .garis-bantu {
+  stroke: var(--aspal-600);
+  stroke-opacity: 0.55;
+}
+
+.grafik-live .garis-dasar {
+  stroke: var(--aspal-600);
+  stroke-width: 1.5;
+}
+
+.grafik-live polyline {
+  fill: none;
+  stroke: var(--oranye);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.grafik-live .titik-grafik {
+  fill: var(--oranye);
+  stroke: var(--putih);
+  stroke-width: 2;
+}
+
+/* Agar tebal garis tetap walaupun ukuran grafik berubah */
+.grafik-live * {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Peta posisi kendaraan */
+.peta {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.peta .jejak {
+  fill: none;
+  stroke: var(--oranye);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.peta .penanda {
+  fill: var(--marka);
+}
+
+.peta .titik-kendaraan {
+  fill: var(--oranye);
+  stroke: var(--putih);
+  stroke-width: 4;
+}
+
+/* Garis kemajuan dari start ke finis 400 m */
+.progres {
+  height: 6px;
+  margin-top: 16px;
+  border-radius: 3px;
+  background: var(--aspal-600);
+  overflow: hidden;
+}
+
+.progres div {
+  width: 0;
+  height: 100%;
+  background: var(--oranye);
+}
+
+.progres-label {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--redup-gelap);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* Menara waktu: daftar waktu 60 ft sampai 400 m */
+.menara li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--aspal-600);
+  color: var(--redup-gelap);
+}
+
+.menara b {
+  color: var(--putih);
+  font-family: var(--huruf-judul);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel .catatan {
+  margin-top: 12px;
+}
+
+.panel .catatan a {
+  color: var(--putih);
+}
+
+/* Status data: hijau saat stabil, kuning saat tertunda */
+.status {
+  padding: 16px 20px;
+  border-left: 4px solid var(--aspal-600);
+  background: var(--aspal-800);
+}
+
+.status b {
+  display: block;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.status span {
+  color: var(--redup-gelap);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.status .catatan {
+  margin-top: 8px;
+}
+
+.status.stabil {
+  border-left-color: var(--hijau-live);
+}
+
+.status.tertunda {
+  border-left-color: #ffc21a;
+}
+
+.status.tertunda b {
+  color: #ffc21a;
+}
+
+.status.dijeda,
+.status.selesai {
+  border-left-color: var(--oranye);
+}
+
+/* Tombol sesi berjajar, yang sedang diputar ditandai oranye */
+.pilihan-sesi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pilihan-sesi a[aria-current="page"] {
+  background: var(--oranye);
+  border-color: var(--oranye);
+  color: var(--aspal-900);
+}
+
+@media (min-width: 1024px) {
+  .tata-live {
+    grid-template-columns: 424fr 680fr;
+    gap: 48px;
+    padding-bottom: 96px;
+  }
+
+  .panel {
+    padding: 24px;
+  }
+}
+
+
+/* 13. Sesi, rekor, cara kerja, dan kontak --------------------- */
+
+/* Daftar sesi: satu struk untuk setiap sesi */
+.daftar-sesi {
+  display: grid;
+  gap: 40px;
+}
+
+.daftar-sesi .deretan-tombol {
+  margin-top: 24px;
+}
+
+@media (min-width: 1024px) {
+  .daftar-sesi {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px 24px;
+  }
+}
+
+/* Detail sesi: tautan kembali di atas judul, tombol di bawah pengantar */
+.tautan-kembali {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.aksi-sesi {
+  margin-top: 24px;
+}
+
+/* Detail sesi dan rekor: struk di kiri, keterangan di kanan */
+.hasil-sesi {
+  display: grid;
+  gap: 40px;
+  align-items: start;
+}
+
+.hasil-keterangan .pengantar {
+  margin: 16px 0 24px;
+}
+
+/* Label kecil gelap "Rekor lintasan" */
+.lencana-rekor {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: var(--aspal-900);
+  color: var(--putih);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+/* Di struk, label rekor berada di bawah nama ukuran */
+.struk-baris .lencana-rekor {
+  display: block;
+  width: fit-content;
+  margin-top: 4px;
+}
+
+@media (min-width: 1024px) {
+  .hasil-sesi {
+    grid-template-columns: 560fr 544fr;
+    gap: 64px;
+  }
+
+  .hasil-keterangan .pengantar {
+    margin: 24px 0 32px;
+  }
+}
+
+/* Pilihan dua sesi yang dibandingkan */
+.pilih-banding {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.latar-gelap .isian select {
+  border-color: var(--aspal-600);
+  background: var(--aspal-800);
+  color: var(--putih);
+}
+
+.unggul {
+  color: var(--oranye);
+  font-weight: 600;
+}
+
+@media (min-width: 600px) {
+  .pilih-banding {
+    grid-template-columns: 1fr 1fr;
+    max-width: 680px;
+  }
+}
+
+/* Daftar istilah di halaman Cara kerja */
+.daftar-istilah {
+  display: grid;
+  gap: 0 24px;
+}
+
+.daftar-istilah div {
+  padding: 20px 0;
+  border-top: 2px solid var(--aspal-900);
+}
+
+.daftar-istilah dt {
+  font-family: var(--huruf-judul);
+  font-size: 32px;
+  line-height: 34px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.daftar-istilah dd {
+  margin-top: 8px;
+  color: var(--redup-terang);
+}
+
+@media (min-width: 1024px) {
+  .daftar-istilah {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Isi setiap sampel data: grafik kecil, nama, dan penjelasan */
+.daftar-sampel {
+  display: grid;
+  gap: 32px;
+}
+
+.daftar-sampel li {
+  padding-top: 20px;
+  border-top: 1px solid var(--warna-garis);
+}
+
+.daftar-sampel img {
+  width: 180px;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.daftar-sampel p {
+  margin-top: 8px;
+  color: var(--warna-redup);
+}
+
+@media (min-width: 600px) {
+  .daftar-sampel {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .daftar-sampel {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Dua tombol bertumpuk di ajakan oranye halaman Cara kerja */
+.ajakan-tombol {
+  display: grid;
+  gap: 12px;
+}
+
+/* Langkah di halaman Cara kerja: kode T1–T4 di atas judul */
+.kode-langkah {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--oranye);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+/* Kontak: daftar kontak, peta Google, dan formulir */
+.kontak-atas {
+  display: grid;
+  gap: 40px;
+}
+
+.kontak-atas h2 {
+  margin-bottom: 8px;
+}
+
+.peta-google iframe {
+  display: block;
+  width: 100%;
+  height: 320px;
+  margin-top: 16px;
+  border: 0;
+  background: var(--beton-100);   /* terlihat selama peta dimuat */
+}
+
+.peta-google a {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.formulir {
+  display: grid;
+  gap: 20px;
+}
+
+/* Bagian formulir Kontak: judul dan pengantar, lalu formulir */
+.kontak-formulir {
+  display: grid;
+  gap: 32px;
+}
+
+.kontak-formulir .pengantar {
+  margin-top: 16px;
+}
+
+@media (min-width: 1024px) {
+  .kontak-atas {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+
+  .peta-google iframe {
+    height: 400px;
+  }
+
+  /* Judul di kiri, formulir selebar 680 px di kanan */
+  .kontak-formulir {
+    grid-template-columns: 408fr 680fr;
+    gap: 64px;
   }
 }

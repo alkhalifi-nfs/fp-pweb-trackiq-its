@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cara kerja · TrackIQ ITS</title>
   <meta name="description" content="Cara kerja TrackIQ: GPS 10 Hz, modul ESP32-S3 dengan cadangan MicroSD, pengiriman 4G tiap 100 ms, dan halaman Live yang diperbarui tanpa memuat ulang.">
-  <meta name="theme-color" content="#e3e4df">
+  <meta name="theme-color" content="#1d1f23">
 
-  <!-- Pratinjau saat tautan dibagikan di WhatsApp atau media sosial (Open Graph) -->
+  <!-- Pratinjau saat tautan dibagikan (Open Graph) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TrackIQ ITS">
   <meta property="og:locale" content="id_ID">
@@ -23,101 +23,131 @@
   <link rel="icon" href="img/ikon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,62.5..100,400..800;1,62.5..100,400..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="kepala">
-    <div class="wadah">
-      <a class="logo" href="index.html"><img src="img/logo.webp" alt="TrackIQ ITS, ke beranda" width="302" height="160"></a>
-      <button class="tombol-menu" type="button" aria-expanded="false" aria-controls="menu-utama">Menu</button>
+    <div class="wadah kepala-isi">
+      <a class="logo" href="index.html">TrackIQ <span>ITS</span></a>
+      <button class="tombol-menu" type="button" aria-expanded="false" aria-controls="menu-utama" aria-label="Menu">
+        <svg class="ikon-buka" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg>
+        <svg class="ikon-tutup" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
       <nav class="menu" id="menu-utama" aria-label="Menu utama">
         <ul>
-          <li><a href="index.html">Beranda</a></li>
-          <li><a href="live.html">Live</a></li>
+          <li><a href="produk.html">Produk</a></li>
+          <li><a href="cara-kerja.html" aria-current="page">Cara kerja</a></li>
           <li><a href="sesi.html">Sesi</a></li>
           <li><a href="rekor.html">Rekor</a></li>
-          <li><a href="cara-kerja.html" aria-current="page">Cara kerja</a></li>
+          <li><a href="live.html"><span class="titik-live" aria-hidden="true"></span>Live</a></li>
           <li><a href="kontak.html">Kontak</a></li>
-          <li><a href="masuk.html">Masuk tim</a></li>
+          <li class="khusus-hp"><a href="https://trackiqits.com/login/">Masuk tim</a></li>
         </ul>
       </nav>
+      <div class="kepala-aksi">
+        <a class="tautan-masuk khusus-desktop" href="https://trackiqits.com/login/">Masuk tim</a>
+        <a class="tombol tombol-kecil tombol-kepala" href="pesan.html">Pesan unit</a>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="bagian">
+    <section class="judul-halaman latar-beton">
       <div class="wadah">
-        <p class="label">Cara kerja</p>
-        <h1>Dari sensor di kendaraan sampai angka di layar</h1>
+        <h1>Cara kerja</h1>
         <p class="pengantar">TrackIQ terdiri dari modul di kendaraan, server, dan website ini. Begini perjalanan setiap sampel data, dari lintasan sampai ke HP penonton.</p>
       </div>
     </section>
 
-    <!-- Empat tahap, sama dengan ringkasan di beranda -->
-    <section class="bagian bagian-putih" aria-labelledby="judul-tahap">
+    <!-- 1. Empat tahap, versi lengkap dari ringkasan di beranda -->
+    <section class="bagian latar-gelap" aria-labelledby="judul-tahap">
       <div class="wadah">
-        <h2 id="judul-tahap">Empat tahap dalam sepersepuluh detik</h2>
-        <ol class="langkah">
+        <div class="kepala-bagian">
+          <h2 id="judul-tahap">Empat tahap dalam sepersepuluh detik</h2>
+        </div>
+        <ol class="alur">
           <li>
-            <b>T1</b>
-            <h3>Sensor membaca</h3>
-            <p>GPS 10 Hz mencatat posisi dan kecepatan sepuluh kali per detik. Sensor RPM membaca putaran mesin, dan kamera onboard merekam dari dalam kendaraan.</p>
+            <div class="alur-ikon"><img src="img/ikon-sensor.svg" alt="" width="56" height="56"></div>
+            <div>
+              <span class="kode-langkah">T1</span>
+              <h3>Sensor membaca</h3>
+              <p>GPS 10 Hz mencatat posisi dan kecepatan sepuluh kali per detik. Sensor RPM membaca putaran mesin, dan kamera onboard merekam dari dalam kendaraan.</p>
+            </div>
           </li>
           <li>
-            <b>T2</b>
-            <h3>Modul menyimpan</h3>
-            <p>Modul ESP32-S3 memberi setiap sampel waktu dari GPS, lalu menyimpannya ke kartu MicroSD. Salinan ini menjadi cadangan bila pengiriman gagal.</p>
+            <div class="alur-ikon"><img src="img/ikon-microsd.svg" alt="" width="56" height="56"></div>
+            <div>
+              <span class="kode-langkah">T2</span>
+              <h3>Modul menyimpan</h3>
+              <p>Modul ESP32-S3 memberi setiap sampel waktu dari GPS, lalu menyimpannya ke kartu MicroSD. Salinan ini menjadi cadangan bila pengiriman gagal.</p>
+            </div>
           </li>
           <li>
-            <b>T3</b>
-            <h3>4G mengirim</h3>
-            <p>Setiap 100 ms modul mengirim sampel terbaru ke server lewat jaringan 4G. Kalau sinyal putus, modul menahan data lalu mengirimnya menyusul.</p>
+            <div class="alur-ikon"><img src="img/ikon-4g.svg" alt="" width="56" height="56"></div>
+            <div>
+              <span class="kode-langkah">T3</span>
+              <h3>4G mengirim</h3>
+              <p>Setiap 100 ms modul mengirim sampel terbaru ke server lewat jaringan 4G. Kalau sinyal putus, modul menahan data lalu mengirimnya menyusul.</p>
+            </div>
           </li>
           <li>
-            <b>T4</b>
-            <h3>Web menampilkan</h3>
-            <p>Halaman Live memperbarui kecepatan, jarak, waktu, dan posisi tanpa memuat ulang. Setelah tes, rekaman lengkap MicroSD menjadi acuan hasil resmi.</p>
+            <div class="alur-ikon"><img src="img/ikon-web.svg" alt="" width="56" height="56"></div>
+            <div>
+              <span class="kode-langkah">T4</span>
+              <h3>Web menampilkan</h3>
+              <p>Halaman Live memperbarui kecepatan, jarak, waktu, dan posisi tanpa memuat ulang. Setelah tes, rekaman lengkap MicroSD menjadi acuan hasil resmi.</p>
+            </div>
           </li>
         </ol>
       </div>
     </section>
 
-    <section class="bagian" aria-labelledby="judul-sampel">
+    <!-- 2. Isi satu sampel data -->
+    <section class="bagian latar-terang" aria-labelledby="judul-sampel">
       <div class="wadah">
-        <h2 id="judul-sampel">Isi setiap sampel data</h2>
-        <p class="pengantar">Satu sampel adalah satu catatan kecil yang dikirim modul. Dalam satu detik ada sepuluh sampel.</p>
-        <ul class="grid daftar-polos">
-          <li class="kartu">
-            <h3>Waktu GPS</h3>
+        <div class="kepala-bagian">
+          <h2 id="judul-sampel">Isi setiap sampel data</h2>
+          <p class="pengantar">Satu sampel adalah satu catatan kecil yang dikirim modul. Dalam satu detik ada sepuluh sampel.</p>
+        </div>
+        <ul class="daftar-sampel">
+          <li>
+            <img src="img/grafik-waktu.svg" alt="" width="180" height="48">
+            <h3 class="judul-teks">Waktu GPS</h3>
             <p>Jam dari satelit GPS. Urutan data tetap benar walaupun sebagian datang terlambat.</p>
           </li>
-          <li class="kartu">
-            <h3>Posisi</h3>
+          <li>
+            <img src="img/grafik-posisi.svg" alt="" width="180" height="48">
+            <h3 class="judul-teks">Posisi</h3>
             <p>Garis lintang dan bujur kendaraan. Di halaman Live digambar sebagai titik dan jejak di peta lintasan.</p>
           </li>
-          <li class="kartu">
-            <h3>Kecepatan</h3>
+          <li>
+            <img src="img/grafik-kecepatan.svg" alt="" width="180" height="48">
+            <h3 class="judul-teks">Kecepatan</h3>
             <p>Kecepatan kendaraan dari GPS dalam km/j, diperbarui sepuluh kali per detik.</p>
           </li>
-          <li class="kartu">
-            <h3>RPM</h3>
+          <li>
+            <img src="img/grafik-rpm.svg" alt="" width="180" height="48">
+            <h3 class="judul-teks">RPM</h3>
             <p>Putaran mesin per menit dari sensor di kendaraan.</p>
           </li>
-          <li class="kartu">
-            <h3>Jarak dan waktu run</h3>
+          <li>
+            <img src="img/grafik-jarak.svg" alt="" width="180" height="48">
+            <h3 class="judul-teks">Jarak dan waktu run</h3>
             <p>Dihitung dari posisi dan waktu: seberapa jauh kendaraan dari garis start dan sudah berapa lama sejak mulai bergerak.</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- Arti ukuran yang dipakai di halaman Sesi dan Rekor -->
-    <section class="bagian bagian-putih" aria-labelledby="judul-ukuran">
+    <!-- 3. Arti ukuran yang dipakai di halaman Sesi dan Rekor -->
+    <section class="bagian latar-beton" aria-labelledby="judul-ukuran">
       <div class="wadah">
-        <h2 id="judul-ukuran">Ukuran di lintasan drag</h2>
-        <p class="pengantar">Ukuran yang dipakai di halaman Sesi dan Rekor. Semuanya dihitung dari kendaraan diam di garis start.</p>
-        <dl class="grid daftar-istilah">
+        <div class="kepala-bagian">
+          <h2 id="judul-ukuran">Ukuran di lintasan drag</h2>
+          <p class="pengantar">Ukuran yang dipakai di halaman Sesi dan Rekor. Semuanya dihitung dari kendaraan diam di garis start.</p>
+        </div>
+        <dl class="daftar-istilah">
           <div>
             <dt>60 ft</dt>
             <dd>18,288 meter pertama. Menunjukkan seberapa baik kendaraan melesat dari posisi diam.</dd>
@@ -142,39 +172,61 @@
       </div>
     </section>
 
-    <section class="bagian bagian-gelap" aria-labelledby="judul-sinyal">
-      <div class="wadah">
-        <h2 id="judul-sinyal">Kalau sinyal 4G putus</h2>
-        <p class="pengantar">Modul tetap merekam ke MicroSD. Di halaman Live muncul keterangan "Data tertunda", lalu data yang tertahan dikirim menyusul begitu sinyal kembali. Hasil resmi tetap utuh karena diambil dari rekaman lengkap.</p>
-        <div class="deretan-tombol">
-          <a class="tombol tombol-merah" href="live.html">Coba simulasinya di Live</a>
-          <a class="tombol" href="sesi.html">Lihat hasil sesi</a>
+    <!-- 4. Ajakan oranye: mencoba simulasi sinyal putus -->
+    <section class="bagian latar-oranye" aria-labelledby="judul-sinyal">
+      <div class="wadah ajakan">
+        <div>
+          <h2 id="judul-sinyal">Kalau sinyal 4G putus</h2>
+          <p class="pengantar">Modul tetap merekam ke MicroSD. Di halaman Live muncul keterangan "Data tertunda", lalu data yang tertahan dikirim menyusul begitu sinyal kembali. Hasil resmi tetap utuh karena diambil dari rekaman lengkap.</p>
+        </div>
+        <div class="ajakan-tombol">
+          <a class="tombol tombol-penuh" href="live.html">Coba simulasinya di Live</a>
+          <a class="tombol tombol-garis tombol-penuh" href="sesi.html">Lihat hasil sesi</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="kaki">
+  <footer class="kaki latar-gelap">
     <div class="wadah">
       <div class="kaki-isi">
-        <div>
-          <img src="img/logo.webp" alt="TrackIQ ITS" width="302" height="160">
-          <p>Divisi telemetri tim riset Wiranala ITS. Merekam dan menyiarkan data kendaraan dari Sirkuit ITS.</p>
+        <div class="kaki-profil">
+          <a class="logo" href="index.html">TrackIQ <span>ITS</span></a>
+          <p>TrackIQ ITS adalah divisi tim riset Wiranala ITS. Kami membuat sistem telemetri kendaraan untuk pengujian di Sirkuit ITS.</p>
         </div>
-        <div>
-          <h2>Alamat</h2>
-          <p>STP Otomotif, Institut Teknologi Sepuluh Nopember<br>Sirkuit ITS, Jl. Teknik Kimia, Keputih, Surabaya</p>
-        </div>
-        <div>
-          <h2>Hubungi kami</h2>
+        <div class="kaki-halaman">
+          <h2>Halaman</h2>
           <ul>
-            <li><a href="kontak.html">WhatsApp dan formulir kontak</a></li>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="produk.html">Produk</a></li>
+            <li><a href="cara-kerja.html">Cara kerja</a></li>
+            <li><a href="sesi.html">Sesi</a></li>
+            <li><a href="rekor.html">Rekor</a></li>
+            <li><a href="live.html">Live</a></li>
+            <li><a href="pesan.html">Pesan unit</a></li>
+            <li><a href="https://trackiqits.com/login/">Masuk tim</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Kontak</h2>
+          <ul>
+            <li><a href="https://wa.me/628813373340?text=Halo%20TrackIQ%20ITS">WhatsApp 0881-3373-340</a></li>
             <li><a href="mailto:trackiq.stp@gmail.com">trackiq.stp@gmail.com</a></li>
             <li><a href="https://www.instagram.com/trackiq.its/">Instagram @trackiq.its</a></li>
           </ul>
         </div>
+        <div>
+          <h2>Lokasi</h2>
+          <ul>
+            <li>Sirkuit ITS, Jl. Teknik Kimia, Keputih, Surabaya</li>
+            <li>STP Otomotif, Institut Teknologi Sepuluh Nopember</li>
+          </ul>
+        </div>
       </div>
-      <p class="kaki-bawah">© 2026 TrackIQ ITS. Redesain website oleh Kelompok 7, mata kuliah Pemrograman Web ITS.</p>
+      <div class="kaki-bawah">
+        <p>TrackIQ ITS, divisi tim riset Wiranala ITS.</p>
+        <p>Redesain oleh Kelompok 7, Pemrograman Web ITS 2026.</p>
+      </div>
     </div>
   </footer>
 
